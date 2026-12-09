@@ -94,7 +94,7 @@
       pack(sec[pair[0]]).forEach(function (c, i) { add(c, { id: i ? pair[0] + '-' + (i + 1) : pair[0], nav: i ? null : pair[1] }); });
     });
     // 6. closing
-    if (dark) fit(dark, true); if (dark) add(dark, { id: 'next', hold: .5 });
+    if (dark) add(dark, { id: 'next', hold: .5 });
     if (foot) add(foot, { id: 'contact', full: true, nav: 'Contact', hold: .8 });
 
     meas.remove();
