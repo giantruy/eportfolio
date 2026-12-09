@@ -2,14 +2,6 @@
 (function(){
   var d=document,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e}
-  // Loader (once per session)
-  var seen=false;try{seen=sessionStorage.getItem('u-seen')}catch(e){}
-  if(!seen&&!reduce){
-    var L=el('div','u-load','<span>G</span><span>R</span><span>A</span><span>N</span><span>T</span><span>·</span><small>(Loading)</small>');
-    d.body.appendChild(L);d.body.style.overflow='hidden';
-    setTimeout(function(){L.classList.add('out');d.body.style.overflow='';try{sessionStorage.setItem('u-seen',1)}catch(e){}},600);
-    setTimeout(function(){L.remove()},1500);
-  }
   // Menu
   var menu=d.getElementById('u-menu'),btn=d.getElementById('u-burger');
   if(menu&&btn){btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.textContent=o?'Close':'Menu';d.documentElement.style.overflow=o?'hidden':''});
