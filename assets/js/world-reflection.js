@@ -4,7 +4,7 @@
   'use strict';
   var html = document.documentElement;
   if (!html.classList.contains('w3d')) return;
-  window.__bgModel = 'assets/model/city';
+  window.__noFx = true;   // still background, no animated backdrop
   window.__fxColors = { ink: 0x2b4a30, rust: 0xb4553a, fog: 0xf1e8cf };
 
   function $(s, r) { return (r || document).querySelector(s); }

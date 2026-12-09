@@ -16,8 +16,7 @@
   }
   function check() {
     if (done || !loaded) return;
-    var w3d = h.classList.contains('w3d'), needModel = !!window.__bgModel;
-    var ready = (!w3d || h.classList.contains('w3d-ready')) && (!needModel || h.classList.contains('bgm') || !w3d);
+    var ready = !h.classList.contains('w3d') || h.classList.contains('w3d-ready');
     // never wait more than ~12s in total (slow network, no WebGL, model failed)
     if (ready || Date.now() - t0 > 12000) finish();
   }
