@@ -1,0 +1,48 @@
+/* Project page in the 3D world (html.w3d only). Cards are measured/packed by world-project.js. */
+html.w3d .pstn{width:min(1120px,90vw);margin:0}
+html.w3d .pstn:not(.w-full){padding:clamp(1.1rem,2.6vh,1.8rem) clamp(1.4rem,2.6vw,2.6rem)!important}
+html.w3d .pstn .wrap,html.w3d .pstn .cs-wrap{max-width:none;width:100%;padding:0;margin:0}
+html.w3d .pstn .sec-head{margin-bottom:1rem}
+html.w3d .pstn .rv{opacity:1;transform:none}
+html.w3d .pstn .hs-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+html.w3d .pstn .hs-card{width:auto;min-width:0;max-width:none;flex:none;margin:0}
+html.w3d .pstn .hs-lead{width:auto;max-width:62ch;flex:none}
+html.w3d .pstn .video{max-width:100%}
+html.w3d .pstn .toc{position:static}
+html.w3d .pstn.cs-split.on{display:grid}
+html.w3d .orbit.w-full{padding:0!important;width:100vw;height:100vh}
+html.w3d .orbit.w-full .orbit-track,html.w3d .orbit.is-live .orbit-track{height:100%}
+html.w3d .orbit.w-full .orbit-stage,html.w3d .orbit.is-live .orbit-stage{position:relative;top:0;height:100%}
+html.w3d .orbit .orbit-next{display:none}
+html.w3d .pstn .hs-lead{width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.2rem 2rem;align-items:end}
+html.w3d .pstn .hs-lead .eyebrow{grid-column:1/-1;margin:0}
+html.w3d .pstn .hs-lead h2{grid-column:1;margin:0}
+html.w3d .pstn .hs-lead .lede{grid-column:2;margin:0;max-width:none}
+html.w3d .pstn h2{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1}
+html.w3d .pstn .cs-title{font-size:clamp(3rem,7vw,5.6rem);margin:.4rem 0 .6rem}
+html.w3d .pstn .cs-meta{margin-top:1rem;gap:1rem 1.4rem}
+html.w3d .pstn .cs-split h2{font-size:clamp(1.9rem,3.4vw,3rem)}
+html.w3d .pstn .iw-pin{height:min(46vh,430px);margin:0;position:relative}
+html.w3d .pstn .iwall{position:relative;top:0;height:100%}
+/* project page: the Blender model is the backdrop, no blueprint grid / 2D scribble canvas */
+html.paper.w3d #world::before{display:none}
+html.paper.w3d #world{background:radial-gradient(40% 14% at 22% 22%,rgba(255,255,255,.75),transparent 70%),radial-gradient(34% 12% at 70% 36%,rgba(255,255,255,.7),transparent 70%),radial-gradient(30% 10% at 88% 14%,rgba(255,255,255,.6),transparent 70%),linear-gradient(#6f9ccc 0,#a9c9e2 38%,#d6e4dc 55%,#c8d8a0 100%)}
+html.w3d #fx{display:none}
+
+/* green vines: long ones grow up the screen edges behind the cards, short flowering ones hang from each card's top corners */
+html.w3d #stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(../img/vine-edge.svg) left top/auto 100% no-repeat,url(../img/vine-edge-r.svg) right top/auto 100% no-repeat;animation:vgrow 2.6s cubic-bezier(.3,.6,.3,1) both}
+html.w3d .pstn::before{display:none}
+html.w3d .pstn:not(.w-full):not(.u-foot)::after{content:"";position:absolute;left:0;right:0;top:0;height:min(72%,330px);background:url(../img/vine-hang.svg) left -16px top/auto 100% no-repeat,url(../img/vine-hang-r.svg) right -16px top/auto 100% no-repeat;pointer-events:none;z-index:2}
+html.w3d .pstn.on:not(.w-full):not(.u-foot)::after{animation:vgrow 1.4s cubic-bezier(.3,.6,.3,1) both}
+@keyframes vgrow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* orbit station: the three.js model shows through the transparent panel on a paper backdrop */
+html.w3d .orbit,html.w3d .orbit .orbit-track,html.w3d .orbit .orbit-stage{background:none!important;box-shadow:none!important}
+html.w3d #cityCanvas{display:none}
+html.paper.w3d #world::before{display:block;content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(100% 90% at 50% 45%,#f7f0de 0,#eadfc2 100%);background-image:radial-gradient(100% 90% at 50% 45%,#f7f0de 0,#eadfc2 100%)}
+
+/* reflection page: one wide card per station */
+html.w3d .pstn .hs-row.one{grid-template-columns:minmax(0,1fr)}
+html.w3d .pstn .hs-row.one .hs-card h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+html.w3d .pstn .hs-row.one .hs-card ul{font-size:1.06rem;line-height:1.55}
+html.w3d .pstn .hs-row.one .hs-card li{margin-bottom:.7rem}

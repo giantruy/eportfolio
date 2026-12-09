@@ -1,0 +1,280 @@
+/* "Paper" theme for the about page: cream drafting paper, blueprint-blue ink, rust pencil marks, serif everywhere.
+   Scoped to <html class="paper"> and loaded last. */
+html.paper{
+  --paper:#f4ecd8;--paper-2:#faf5e6;--ink:#1f3a5f;--ink-2:#34527a;--graphite:#6f6652;--rust:#b4553a;--olive:#6b7f3f;--gold:#a9772a;
+  --bg:#f4ecd8;--bg-2:#faf5e6;--surface:#faf5e6;--panel:#e9deba;--line:#cdbf9c;--line-2:#1f3a5f;--muted:#6f6652;--accent:#b4553a;
+  --moss:#b4553a;--wood:#1f3a5f;--lav:#1f3a5f;--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:var(--serif);--mono:var(--serif);
+  --grid-img:linear-gradient(rgba(31,58,95,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(31,58,95,.055) 1px,transparent 1px),linear-gradient(rgba(31,58,95,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(31,58,95,.09) 1px,transparent 1px);
+  --grid-sz:28px 28px,28px 28px,140px 140px,140px 140px;
+  background:var(--paper)}
+html.paper,html.paper *{font-family:var(--serif)!important}
+html.paper body{background:var(--paper);color:var(--ink);font-size:19px;line-height:1.5}
+html.paper b,html.paper strong{font-weight:400;color:var(--ink);background:linear-gradient(transparent 62%,rgba(180,85,58,.22) 0)}
+html.paper h1,html.paper h2,html.paper h3,html.paper h4{color:var(--ink);font-weight:400}
+html.paper h1{text-transform:none;letter-spacing:-.02em;line-height:.95}
+html.paper h2{text-transform:none;letter-spacing:-.02em;line-height:.98}
+html.paper h2 em,html.paper h3 em,html.paper h1 em,html.paper .hero h1 em,html.theme-unseen.paper h2 em{color:var(--rust);font-style:italic}
+html.paper a{text-decoration-color:var(--rust)}
+html.paper a:hover{color:var(--rust)}
+html.paper p,html.paper li{color:var(--ink)}
+html.paper .lede,html.paper .muted{color:var(--ink-2)}
+html.paper ::selection{background:var(--ink);color:var(--paper)}
+
+/* labels: italic serif instead of mono caps */
+html.paper .eyebrow,html.theme-unseen.paper .eyebrow,html.paper .j-k,html.paper .pk,html.paper .also h4,html.paper .learn-h,html.paper .xp-list time,html.paper .x-panel h4,html.paper .s3-hint,html.paper .j-coord,html.paper .w-nav button,html.paper .chips li,html.paper .j-scroll,html.paper .j-cap,html.paper .j-rail button,html.paper .plink,html.paper .hero-note,html.paper .u-foot h4,html.paper .u-foot .base{
+  font-style:italic;text-transform:none;letter-spacing:.01em;font-weight:400}
+html.paper .eyebrow,html.theme-unseen.paper .eyebrow{font-size:1.2rem;color:var(--rust);margin-bottom:.7rem}
+html.paper .j-k,html.paper .pk{font-size:1.02rem;color:var(--rust)}
+html.paper .chips li{font-size:.92rem;padding:.34rem .75rem;border:1px solid var(--ink);color:var(--ink);border-radius:999px;background:transparent}
+html.paper .skills span{border-color:var(--ink);color:var(--ink)}
+
+/* ---- header / menu / loader ---- */
+html.paper .u-head{background:var(--paper)!important;border-bottom:1px solid var(--ink);box-shadow:none;color:var(--ink)}
+html.paper .u-head a,html.paper .u-head button{font-size:1.08rem;text-transform:none;letter-spacing:.01em;font-style:italic}
+html.paper .u-logo{font-style:normal!important;font-size:1.8rem!important}
+html.paper .u-burger{background:var(--ink)!important}
+html.paper .u-burger::before{background:var(--paper)!important;box-shadow:10px 0 0 var(--paper)!important}
+html.paper .u-menu,html.paper .u-load{background:var(--ink);background-image:none;color:var(--paper)}
+html.paper .u-menu a.big{color:var(--paper);border-bottom-color:rgba(244,236,216,.3);text-transform:none}
+html.paper .u-menu a.big small,html.paper .u-menu p,html.paper .u-load small{color:#b9c8dc;text-transform:none}
+html.paper .u-cur{background:var(--rust)}
+html.paper .u-cur.big{background:rgba(180,85,58,.25);box-shadow:0 0 0 1.5px var(--rust)}
+html.paper .btn,html.theme-unseen.paper .btn{background:var(--ink)!important;color:var(--paper)!important;border:1px solid var(--ink)!important;border-radius:999px;font-size:1.05rem}
+html.paper .btn:hover,html.theme-unseen.paper .btn:hover{background:var(--rust)!important;border-color:var(--rust)!important}
+html.paper .btn.ghost,html.theme-unseen.paper .btn.ghost{background:transparent!important;color:var(--ink)!important}
+html.paper .btn.ghost:hover,html.theme-unseen.paper .btn.ghost:hover{background:var(--ink)!important;color:var(--paper)!important}
+
+/* ---- hero ---- */
+html.paper .hero{background:transparent}
+html.paper #hello{background-color:var(--paper);background-image:var(--grid-img);background-size:var(--grid-sz)}
+html.paper .facts li b,html.paper .facts li span{color:var(--ink)}
+html.paper .facts li b{color:var(--rust);font-style:italic}
+html.paper .facts,html.paper .facts li{border-color:var(--line)}
+html.paper .portrait{border:1.5px solid var(--ink);padding:8px;background:var(--paper-2);box-shadow:6px 6px 0 rgba(31,58,95,.18)}
+html.paper .portrait img{position:static;display:block;width:100%;height:100%;object-fit:cover}
+html.paper .portrait .mono-initial{display:none}
+
+/* ---- scribbles ---- */
+.mark,.uline{position:relative;display:inline-block;white-space:nowrap}
+.sk-o{position:absolute;left:-14%;top:-12%;width:128%;height:124%;pointer-events:none;overflow:visible}
+.sk-u{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.22em;pointer-events:none;overflow:visible}
+.sk{fill:none;stroke:var(--rust);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sk-draw{overflow:visible}
+html.anim .sk{stroke-dasharray:1;stroke-dashoffset:1}
+html.anim .draw .sk{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.55,0,.25,1) .2s}
+html.anim .pen{clip-path:inset(0 100% 0 0)}
+html.anim .draw .pen,html.anim .pen.draw{clip-path:inset(0 0 0 0);transition:clip-path 1.6s steps(30) .4s}
+.pen{color:var(--rust);font-style:italic}
+
+/* ---- journey on paper ---- */
+html.paper section.journey{background:var(--paper)}
+html.paper .j-vig{background:radial-gradient(130% 100% at 55% 50%,transparent 60%,rgba(120,95,50,.22) 100%)}
+html.paper .j-hud{color:var(--graphite)}
+html.paper .j-hud .j-place{color:var(--ink);font-size:clamp(1.8rem,3.4vw,2.8rem)}
+html.paper .j-hud .j-coord{font-size:1rem}
+html.paper .j-hud .j-coord::before{background:var(--rust);box-shadow:none}
+html.paper .j-cap{background:var(--paper-2);border:1px solid var(--ink);color:var(--ink);font-size:1.05rem}
+html.paper .j-rail button{color:var(--graphite);font-size:1rem}
+html.paper .j-rail button:hover,html.paper .j-rail button.act{color:var(--ink)}
+html.paper .j-rail button.act i{background:var(--rust);border-color:var(--rust);box-shadow:none}
+html.paper .j-card{background:var(--paper-2);border:1.5px solid var(--ink);box-shadow:7px 7px 0 rgba(31,58,95,.16);border-radius:6px;color:var(--ink)}
+html.paper .j-card h3{color:var(--ink);font-size:clamp(1.9rem,2.8vw,2.5rem);letter-spacing:-.01em}
+html.paper .j-card h3 em{color:var(--rust)}
+html.paper .j-card p{color:var(--ink);font-size:1.05rem;line-height:1.45}
+html.paper .j-card p strong{color:var(--ink)}
+html.paper .j-card a{color:var(--ink);text-decoration-color:var(--rust)}
+html.paper .j-card.j-open{background:none;border:0;box-shadow:none}
+html.paper .j-card.j-open h3{font-size:clamp(2.6rem,5.4vw,4.6rem)}
+html.paper .j-scroll{color:var(--rust);font-size:1.1rem}
+html.paper .j-card .chips li{font-size:.9rem}
+@media (max-width:900px){html.paper .j-card p{font-size:.95rem}}
+
+/* ---- skills (schematic) ---- */
+html.paper section.skills3d{background-color:var(--paper);background-image:var(--grid-img);background-size:var(--grid-sz);color:var(--ink)}
+html.paper .skills3d h2{color:var(--ink)}
+html.paper .skills3d .eyebrow{color:var(--rust)}
+html.paper .s3-stage{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:4px;aspect-ratio:900/540;min-height:0;box-shadow:7px 7px 0 rgba(31,58,95,.16)}
+html.paper .s3 canvas{border-radius:4px;cursor:default;touch-action:auto}
+html.paper .s3-hint{top:auto;bottom:.5rem;left:.8rem;color:var(--graphite);font-size:.92rem}
+html.paper .s3-g{border-left:3px solid var(--c)}
+html.paper .s3-g h4{color:var(--c);font-size:1.05rem;font-style:italic;text-transform:none;letter-spacing:.01em}
+html.paper .s3-g li{border-color:var(--ink);color:var(--ink);font-size:1rem;padding:.38rem .8rem}
+html.paper .s3.on .s3-g li:hover,html.paper .s3-g li.sel{background:var(--c);border-color:var(--c);color:var(--paper)}
+html.paper .s3-info{background:var(--paper-2);border:1px solid var(--ink);color:var(--ink);border-radius:4px;font-size:1.05rem}
+html.paper .s3-info b{color:var(--ink);background:none}
+@media (max-width:760px){html.paper .s3-stage{display:none!important}}
+
+/* ---- projects ---- */
+html.paper section.alt{background:var(--paper-2)}
+html.paper .p-head .p-sub{margin:.6rem 0 0;font-size:1.15rem}
+html.paper .also{border-top:1px dashed var(--ink)}
+html.paper .also li span{color:var(--graphite)}
+html.paper .pcard,html.paper .pcard.hot{background:var(--paper-2);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 rgba(31,58,95,.16)}
+html.paper .pcard.hot h3,html.paper .pcard.hot h3 em{color:var(--ink)}
+html.paper .pcard.hot h3 em,html.paper .pcard h3 em{color:var(--rust)}
+html.paper .pcard p,html.paper .pcard.hot p{color:var(--ink);font-size:1.08rem;line-height:1.42}
+html.paper .pcard.hot .pk{color:var(--rust)}
+html.paper .pk b{background:var(--rust);color:var(--paper);font-size:.9rem;padding:.2rem .6rem;border-radius:999px}
+html.paper .pcard ul.learn li{background:transparent;border:1px solid var(--ink);color:var(--ink);font-size:.95rem}
+html.paper .pcard .learn-h{color:var(--rust);font-size:1rem}
+html.paper .pcard .chips li,html.paper .pcard.hot .chips li{border-color:var(--ink);color:var(--ink)}
+html.paper .plink a,html.paper .pcard.hot .plink a{color:var(--ink);border-bottom:1.5px solid var(--rust);font-size:1.1rem;text-decoration:none}
+html.paper .plink a:hover{color:var(--rust)}
+html.paper .pcard:hover{border-color:var(--ink);box-shadow:7px 7px 0 rgba(31,58,95,.16)}
+html.paper .pcard .art,html.paper .pcard.hot .art{background:none;border:0;margin:0;aspect-ratio:auto;display:block}
+html.paper figure{margin:0}
+html.paper .shot{position:relative;margin:0;padding:8px 8px 0;background:var(--paper);border:1px solid var(--ink);box-shadow:4px 4px 0 rgba(31,58,95,.14)}
+html.paper .shot img{width:100%;height:auto;display:block;border:1px solid rgba(31,58,95,.35);background:#e8dfc5}
+html.paper .shot figcaption{font-style:italic;font-size:.92rem;color:var(--graphite);padding:.35rem .1rem .4rem}
+html.paper .shot.sketch{background-color:var(--paper);background-image:var(--grid-img);background-size:var(--grid-sz);padding:12px}
+html.paper .shot.sketch svg{width:100%;height:auto;display:block}
+html.paper .duo{display:grid;grid-template-columns:.8fr 1.2fr;gap:.8rem;align-items:start}
+html.paper .duo .shot:first-child{transform:rotate(-1.4deg)}
+html.paper .duo .shot:last-child{transform:rotate(1.2deg);margin-top:1.4rem}
+html.paper .pcard .art.shot{padding:8px 8px 0}
+
+/* ---- experience / beyond / ambitions ---- */
+html.paper .x-panel{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 rgba(31,58,95,.16)}
+html.paper .xp-list{border-top:1px solid var(--ink)}
+html.paper .xp-list li{border-bottom:1px dashed var(--line)}
+html.paper .xp-list time{color:var(--rust);font-size:.98rem}
+html.paper .xp-list h4 span{color:var(--rust)}
+html.paper .xp-list p,html.paper .award span,html.paper .mini li span{color:var(--graphite)}
+html.paper .xp-list p{font-size:1rem}
+html.paper .award{border-color:var(--line)}
+html.paper .award span{font-size:1rem}
+html.paper .x-panel h4{color:var(--rust);font-size:1.1rem}
+html.paper .mini{font-size:1.05rem}
+html.paper section.dark,html.theme-unseen.paper section.dark,html.paper #ambitions{background:var(--ink);color:var(--paper)}
+html.paper #ambitions h2,html.paper #ambitions p,html.paper #ambitions .eyebrow{color:var(--paper)}
+html.paper #ambitions .eyebrow{color:#e9b79f}
+html.paper #ambitions h2 em,html.paper #ambitions .sk{color:#f0b89d;stroke:#f0b89d}
+html.paper #ambitions h2 em{color:#f0b89d}
+html.paper #ambitions strong{color:var(--paper);background:linear-gradient(transparent 62%,rgba(240,184,157,.3) 0)}
+html.paper #ambitions .skills span{border-color:#f0b89d;color:#f0b89d}
+html.paper .beyond div{border-top:1px solid var(--ink)}
+html.paper .beyond p{color:var(--graphite);font-size:1.05rem}
+
+/* ---- contact: the blueprint sheet ---- */
+html.paper .u-foot{background:var(--ink);background-image:linear-gradient(rgba(244,236,216,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(244,236,216,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--paper);border-top:0}
+html.paper .u-foot h2{text-transform:none;color:var(--paper);letter-spacing:-.02em;margin-bottom:.8rem}
+html.paper .u-foot h2 em{color:#f0b89d}
+html.paper .u-foot .sk{stroke:#f0b89d}
+html.paper .u-foot .foot-lede{font-size:clamp(1.2rem,2vw,1.6rem);color:#dbe3ee;margin:0 0 clamp(1.5rem,5vh,3.5rem);max-width:36ch}
+html.paper .u-foot h4,html.paper .u-foot .base{color:#b9c8dc;font-size:1.05rem}
+html.paper .u-foot a{color:var(--paper);border-bottom-color:rgba(244,236,216,.5);font-size:1.25rem}
+html.paper .u-foot a:hover{color:#f0b89d;border-color:#f0b89d}
+html.paper .u-foot .row{border-top-color:rgba(244,236,216,.3);font-size:1.2rem}
+html.paper .u-foot .row div{color:var(--paper)}
+html.paper .u-foot .base{text-transform:none}
+
+/* ---- world on paper ---- */
+html.paper.w3d,html.paper.w3d body{background:var(--paper)}
+html.paper #world{background:radial-gradient(100% 90% at 50% 45%,#f7f0de 0,#eadfc2 100%)}
+html.paper #stage{background:none}
+html.paper #world::before{content:"";position:absolute;inset:0;background-image:var(--grid-img);background-size:var(--grid-sz);pointer-events:none}
+html.paper .w-card{background:var(--paper-2);box-shadow:10px 12px 0 rgba(31,58,95,.14),0 30px 60px -30px rgba(60,45,20,.5);border:1.5px solid var(--ink);border-radius:6px}
+html.paper.w3d .w-card{border-radius:6px}
+html.paper.w3d #ambitions.w-card{background:var(--ink)}
+html.paper .w-nav{background:var(--paper-2);border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(31,58,95,.18)}
+html.paper .w-nav button{color:var(--ink-2);font-size:1rem;padding:.4rem .85rem}
+html.paper .w-nav button:hover{color:var(--ink)}
+html.paper .w-nav button.act{background:var(--ink);color:var(--paper)}
+html.paper .w-hint{color:var(--rust);font-size:1.25rem;bottom:4.4rem;gap:.4rem}
+html.paper .w-hint svg{width:48px;height:24px;flex:none}
+html.paper.w3d #hello{background-color:var(--paper);background-image:var(--grid-img);background-size:var(--grid-sz)}
+html.paper.w3d .journey.on{background:var(--paper)}
+html.paper.w3d .u-foot.w-panel{border-radius:0}
+html.paper.w3d #hello h1{font-size:clamp(2.8rem,min(6vw,10vh),5.6rem)}
+html.paper.w3d .pcard h3{font-size:clamp(1.9rem,min(3.2vw,5.6vh),2.8rem)}
+html.paper.w3d .pcard.w-card{grid-template-columns:1fr 1fr}
+html.paper.w3d .pcard.w-card:nth-of-type(even){grid-template-columns:1fr 1fr}
+html.paper.w3d .pcard .pbody p{font-size:clamp(1rem,2.3vh,1.12rem)}
+html.paper.w3d .s3-stage{height:auto;max-height:58vh;min-height:0;aspect-ratio:900/540}
+html.paper.w3d .xp-list li{grid-template-columns:8.5rem 1fr}
+@media (prefers-reduced-motion:reduce){html.paper .sk{stroke-dashoffset:0!important}html.paper .pen{clip-path:none!important}}
+html.paper.w3d .pcard.hot.w-card,html.paper.w3d .pcard.w-card:not(.hot){background:var(--paper-2);border-color:var(--ink)}
+html.paper.w3d .p-head,html.paper.w3d .x-panel.w-card{background:var(--paper-2)}
+html.paper.w3d .pcard:hover{box-shadow:10px 12px 0 rgba(31,58,95,.14),0 30px 60px -30px rgba(60,45,20,.5)}
+html.paper .facts li b,html.paper .award b,html.paper .s3-info b,html.paper .beyond b{background:none}
+html.paper .s3-hint{display:none}
+html.paper #hello .lede{font-size:clamp(1.15rem,2.6vh,1.4rem);color:var(--ink-2)}
+html.paper #hello .facts li{font-size:1.1rem}
+html.paper #hello .facts li b{font-size:1.05rem}
+html.paper .hero-note{font-size:1.05rem}
+html.paper img,html.paper .portrait,html.paper figure,html.paper .shot{border-image:none!important;border-image-outset:0!important}
+html.paper .shot img{border:1px solid rgba(31,58,95,.35)!important}
+html.paper .portrait{border:1.5px solid var(--ink)!important}
+html.paper .shot img{margin:0;background-clip:border-box;border-radius:0!important}
+html.paper .pcard .art.duo,html.paper.w3d .pcard .art.duo{display:grid;grid-template-columns:.78fr 1.22fr;gap:.9rem;align-items:start;padding:0}
+html.paper .duo .shot{padding:6px 6px 0}
+html.paper .duo .shot figcaption{font-size:.8rem}
+html.paper:not(.w3d) .p-head.w-card,html.paper:not(.w3d) .x-panel.w-card{box-shadow:none}
+html.paper:not(.w3d) .p-head.w-card{background:none;border:0;border-radius:0;padding-left:0;padding-right:0}
+
+/* ---- hand-sketched diagrams (static) ---- */
+html.paper .sk-draw{filter:url(#rough)}
+html.paper .sk-draw *{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
+html.paper .pcard,html.paper .j-card,html.paper .x-panel,html.paper .p-head.w-card,html.paper #hello,html.paper .u-foot,html.paper #ambitions{--bg-sk:none}
+html.paper .pcard::before,html.paper .j-card::before,html.paper .x-panel::before,html.paper .p-head.w-card::before,html.paper #hello::before,html.paper .u-foot::before,html.paper #ambitions::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--bg-sk) no-repeat right 4% bottom 6%/min(58%,420px) auto;opacity:.2}
+html.paper:not(.w3d) .pcard,html.paper:not(.w3d) .j-card,html.paper:not(.w3d) .x-panel,html.paper:not(.w3d) .p-head.w-card,html.paper:not(.w3d) #hello,html.paper:not(.w3d) .u-foot,html.paper:not(.w3d) #ambitions{position:relative}
+html.paper .pcard>*,html.paper .j-card>*,html.paper .x-panel>*,html.paper .p-head>*,html.paper #hello>*,html.paper .u-foot>*,html.paper #ambitions>*{position:relative;z-index:1}
+html.paper #hello{--bg-sk:url(../img/sk-circuit.svg)}
+html.paper #hello::before{background-position:right 36% bottom 2%;background-size:min(34%,380px) auto;opacity:.22}
+html.paper .p-head.w-card{--bg-sk:url(../img/sk-gears.svg)}
+html.paper .p-head.w-card::before{background-size:auto 100%;background-position:right 2% center;opacity:.26}
+html.paper .pcard:nth-of-type(1){--bg-sk:url(../img/sk-network.svg)}
+html.paper .pcard:nth-of-type(2){--bg-sk:url(../img/sk-pcb.svg)}
+html.paper .pcard:nth-of-type(3){--bg-sk:url(../img/sk-docker.svg)}
+html.paper .pcard:nth-of-type(4){--bg-sk:url(../img/sk-blocks.svg)}
+html.paper .pcard:nth-of-type(5){--bg-sk:url(../img/sk-keys.svg)}
+html.paper .pcard::before{background-position:center;background-size:auto 92%;opacity:.26}
+html.paper .j-card[data-a="1.3"]{--bg-sk:url(../img/sk-gears.svg)}
+html.paper .j-card[data-a="3.9"]{--bg-sk:url(../img/sk-ball.svg)}
+html.paper .j-card[data-a="6.5"]{--bg-sk:url(../img/sk-circuit.svg)}
+html.paper .j-card[data-a="8.9"]{--bg-sk:url(../img/sk-cube.svg)}
+html.paper .j-card::before{background-size:auto 80%;background-position:right 4% bottom 4%;opacity:.24}
+html.paper .x-panel[data-x="a"]{--bg-sk:url(../img/sk-compass.svg)}
+html.paper .x-panel[data-x="b"]{--bg-sk:url(../img/sk-plane.svg)}
+html.paper .x-panel[data-x="c"]{--bg-sk:url(../img/sk-gears.svg)}
+html.paper .x-panel::before{background-size:min(36%,300px) auto;background-position:right 2% bottom 3%;opacity:.2}
+html.paper #ambitions{--bg-sk:url(../img/sk-compass.svg)}
+html.paper #ambitions::before{filter:invert(1);opacity:.1;background-size:min(42%,420px) auto;background-position:right 5% center}
+html.paper .u-foot{--bg-sk:url(../img/sk-plane.svg)}
+html.paper .u-foot::before{filter:invert(1);opacity:.09;background-size:min(46%,520px) auto;background-position:right 4% bottom 8%}
+html.paper .pcard::before{opacity:.38}
+html.paper .x-panel::before{opacity:.3}
+html.paper .j-card::before{opacity:.32}
+html.paper .u-foot::before{opacity:.18}
+html.paper #ambitions::before{opacity:.16}
+html.paper #hello::before{opacity:.3}
+html.paper .pcard::before{opacity:.27}
+
+/* performance: hard offset shadows only (no big blurs), no masks on layers */
+html.paper .w-card,html.paper.w3d .w-card,html.paper.w3d .pcard:hover{box-shadow:9px 10px 0 rgba(31,58,95,.14)}
+html.paper .w-panel{border-radius:6px;contain:layout paint}
+html.paper .w-full{border-radius:0}
+html.paper .j-card,html.paper .pcard,html.paper .x-panel{box-shadow:7px 7px 0 rgba(31,58,95,.16)}
+html.paper .pcard{transition:none}
+html.paper .cs-pen{margin:.2rem 0 1.4rem;font-size:1.35rem}
+
+/* ---- project page: static sketch backgrounds ---- */
+html.paper .cs-head,html.paper #problem,html.paper #selection,html.paper #p1,html.paper #p2,html.paper #p3,html.paper #results,html.paper #role{position:relative}
+html.paper .cs-head::before,html.paper #problem::before,html.paper #selection::before,html.paper #p1::before,html.paper #p2::before,html.paper #p3::before,html.paper #results::before,html.paper #role::before{
+  content:"";position:absolute;top:2.5rem;right:2.5%;width:min(34vw,380px);aspect-ratio:4/3;background:var(--bg-sk) no-repeat center/contain;opacity:.2;pointer-events:none;z-index:0}
+html.paper .cs-head>*,html.paper #problem>*,html.paper #selection>*,html.paper #p1>*,html.paper #p2>*,html.paper #p3>*,html.paper #results>*,html.paper #role>*{position:relative;z-index:1}
+html.paper .cs-head{--bg-sk:url(../img/sk-compass.svg)}
+html.paper #problem{--bg-sk:url(../img/sk-circuit.svg)}
+html.paper #selection{--bg-sk:url(../img/sk-network.svg)}
+html.paper #p1{--bg-sk:url(../img/sk-blocks.svg)}
+html.paper #p2{--bg-sk:url(../img/sk-cube.svg)}
+html.paper #p3{--bg-sk:url(../img/sk-gears.svg)}
+html.paper #results{--bg-sk:url(../img/sk-pcb.svg)}
+html.paper #role{--bg-sk:url(../img/sk-ball.svg)}
+@media (max-width:900px){html.paper .cs-head::before,html.paper #problem::before,html.paper #selection::before,html.paper #p1::before,html.paper #p2::before,html.paper #p3::before,html.paper #results::before,html.paper #role::before{display:none}}
+html.paper section.dark :is(p,h2,h3,h4,li,small,span,a,strong,em){color:var(--paper)}
+html.paper section.dark .eyebrow,html.paper section.dark em{color:#f0b89d}
+html.paper section.dark .cs-next{border-color:rgba(244,236,216,.35)}
+html.paper section.dark .cs-next strong{background:none;color:var(--paper)}
+html.paper section.dark .cs-next:hover strong{color:#f0b89d}

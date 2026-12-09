@@ -1,0 +1,59 @@
+/* Unseen-style case-study layer for project.html (loads after style.css) */
+.cs-head{padding:clamp(3rem,8vw,7rem) 0 0;border-top:1px solid var(--line)}
+.cs-wrap{width:min(1500px,100% - 2*clamp(1.2rem,3vw,3rem));margin:0 auto}
+.cs-crumb{display:flex;justify-content:space-between;font:500 .78rem/1 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cs-title{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(4rem,17vw,17rem);line-height:.82;letter-spacing:-.04em;margin:.12em 0 .18em;text-transform:uppercase}
+.cs-title em{color:var(--accent)}
+.cs-meta{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 1fr;gap:2rem;border-top:1px solid var(--line-2);padding:1.6rem 0 4rem}
+.cs-meta h3{font:500 .75rem/1 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 1rem}
+.cs-meta p,.cs-meta li{font-size:1.05rem;line-height:1.45;margin:0;list-style:none;padding:0}
+.cs-meta .ov{font-family:"Instrument Serif",serif;font-size:clamp(1.4rem,2.2vw,2.2rem);line-height:1.15}
+.cs-meta a{color:var(--accent-soft);text-decoration:none;border-bottom:1px solid currentColor}
+.cs-split h2{font:500 .8rem/1 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0}
+.cs-drag{position:fixed;z-index:50;left:0;top:0;pointer-events:none;padding:.7rem 1rem;border-radius:99px;background:var(--ink);color:var(--bg);font:600 .72rem/1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s,transform .25s}
+.cs-drag.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cs-split{display:grid;grid-template-columns:1fr 2fr;gap:2rem;padding:5rem 0;border-top:1px solid var(--line)}
+.cs-split h2{position:sticky;top:calc(var(--head-h,78px) + 1.5rem);align-self:start}
+.cs-split .big{font-family:"Instrument Serif",serif;font-size:clamp(1.7rem,3.2vw,3.4rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 1.5rem}
+.cs-split p{font-size:1.1rem;line-height:1.6;color:var(--ink-2);max-width:60ch}
+.cs-results{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.cs-results div{padding:2rem 1.2rem 2rem 0;border-right:1px solid var(--line)}
+.cs-results div+div{padding-left:1.2rem}.cs-results div:last-child{border:0}
+.cs-results b{display:block;font:400 clamp(2.6rem,6vw,6rem)/1 "Instrument Serif",serif;letter-spacing:-.03em}
+.cs-results span{font-size:.95rem;color:var(--muted);line-height:1.4;display:block;margin-top:.6rem}
+.cs-hero-img{margin:0;padding:0 0 5rem}.cs-hero-img img{width:100%;border-radius:6px;display:block}
+.cs-hero-img figcaption{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+/* Section headings: oversized, hairline-divided */
+html.theme-dark main section .sec-head h2,html.theme-dark main section>.wrap>div>h2{font-size:clamp(2.4rem,6vw,6rem);line-height:.95;letter-spacing:-.03em}
+html.theme-dark main section figure img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+html.theme-dark main section figure:hover img{transform:scale(1.015)}
+/* Next project footer */
+.cs-next{display:block;padding:7rem 0 6rem;border-top:1px solid var(--line-2);text-decoration:none;color:var(--ink);position:relative;overflow:hidden}
+.cs-next small{font:500 .78rem/1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);display:block}
+.cs-next strong{display:block;font:400 clamp(3.5rem,14vw,14rem)/.85 "Instrument Serif",serif;letter-spacing:-.04em;text-transform:uppercase;margin:1rem 0;transition:transform .6s cubic-bezier(.2,.7,.2,1),color .3s}
+.cs-next:hover strong{transform:translateX(2vw);color:var(--accent)}
+.cs-next span{color:var(--muted)}
+@media(max-width:860px){.cs-meta{grid-template-columns:1fr 1fr}.cs-meta>:first-child{grid-column:1/-1}
+.cs-split{grid-template-columns:1fr}.cs-split h2{position:static}.cs-results{grid-template-columns:1fr 1fr}.cs-results div:nth-child(2){border-right:0}}
+.orbit-title .orbit-h{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.03em}
+.orbit-title .orbit-h em{color:var(--accent)}
+
+/* ---------- endless idea wall ---------- */
+/* pin: the wall fills the screen and holds while the page scrolls (scroll drifts it sideways) */
+.iw-pin{--iw-top:58px;--iw-hold:70vh;position:relative;margin:0 calc(50% - 50vw);height:calc(100vh - var(--iw-top) + var(--iw-hold));height:calc(100svh - var(--iw-top) + var(--iw-hold))}
+.iwall{position:sticky;top:var(--iw-top);height:calc(100vh - var(--iw-top));height:calc(100svh - var(--iw-top));overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-block:1px solid var(--line);background:var(--bg-2,transparent);outline:none}
+.iwall.drag{cursor:grabbing}
+.iwall:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.iw-layer{position:absolute;left:0;top:0;will-change:transform}
+.iw-tile{position:absolute;left:0;top:0;display:grid;grid-template-columns:repeat(3,var(--cw));gap:var(--gap);padding:calc(var(--gap)/2);--cw:clamp(220px,26vw,360px);--gap:18px}
+.iw-col{display:flex;flex-direction:column;gap:var(--gap)}
+.iw-card{margin:0;position:relative;overflow:hidden;border-radius:6px;background:var(--surface,#f8f3e3)}
+.iw-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.iw-card:hover img{transform:scale(1.04)}
+.iw-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .9rem .7rem;font-size:.78rem;line-height:1.3;color:#fbf6e8;background:linear-gradient(transparent,rgba(52,38,24,.82));opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.iw-card:hover figcaption,.iwall:focus-visible .iw-card figcaption{opacity:1;transform:none}
+.iw-card figcaption b{font:600 .7rem/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;margin-right:.6em;color:var(--lav-l,#e3e9cf)}
+.iw-hint{position:absolute;left:clamp(1.2rem,3vw,3rem);bottom:1.1rem;margin:0;display:flex;align-items:center;gap:.7rem;font:500 .72rem/1 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);background:#fbf6e8;padding:.6rem .9rem;border-radius:99px;pointer-events:none;transition:opacity .5s}
+.iw-hint span{width:28px;height:1px;background:currentColor}
+.iwall.moved .iw-hint{opacity:0}
+@media(max-width:640px){.iw-tile{--cw:62vw}.iw-pin{--iw-hold:45vh}}

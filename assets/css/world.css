@@ -1,0 +1,113 @@
+/* The 3D world (only active when <html class="w3d">, see world.js). Everything else is the plain flowing page. */
+
+/* -------- projects + experience panels in normal flow (mobile / no-3D fallback) -------- */
+.p-head{margin-bottom:.5rem}
+.pcard .pbody{display:flex;flex-direction:column;min-width:0}
+.pcard:not(.hot) .art{order:-1}
+.xp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.4rem);margin-top:0}
+.xp .x-panel[data-x=a]{grid-row:span 2}
+.x-panel{background:var(--bg-2);border:1px solid var(--line);border-radius:22px;padding:1.5rem}
+.x-panel .eyebrow{margin-bottom:.8rem}
+@media (max-width:900px){.xp{grid-template-columns:1fr}.xp .x-panel[data-x=a]{grid-row:auto}}
+
+/* -------- world -------- */
+html.w3d{background:#0b120d}
+html.w3d body{background:#0b120d;overflow-x:hidden}
+html.w3d:not(.w3d-ready) main,html.w3d:not(.w3d-ready) .u-foot{opacity:0}
+#world{position:fixed;inset:0;z-index:1;overflow:hidden;background:radial-gradient(95% 85% at 50% 45%,#18271c 0,#0b120d 100%)}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 50%}
+#w-spacer{width:1px;pointer-events:none}
+.w-panel{position:absolute!important;left:50%;top:50%;display:none;margin:0!important;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform,opacity;overflow:hidden}
+.w-panel.on{display:block}
+.w-full{width:100vw;height:100vh;padding:0}
+.w-card{max-height:86vh;box-shadow:none}
+.w-card.in{opacity:1}
+
+/* nav + hint */
+.w-nav{position:fixed;bottom:.9rem;left:50%;transform:translateX(-50%);z-index:70;display:flex;gap:.15rem;padding:.3rem;border-radius:999px;background:rgba(14,22,17,.88);border:1px solid rgba(243,234,210,.18)}
+.w-nav button{background:none;border:0;border-radius:999px;padding:.55rem .85rem;cursor:pointer;color:rgba(243,234,210,.62);font:500 .66rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s}
+.w-nav button:hover{color:#f3ead2}
+.w-nav button.act{background:#f0c36a;color:#2b2118}
+.w-nav button:focus-visible{outline:2px solid #f0c36a;outline-offset:2px}
+.w-hint{position:fixed;bottom:4.2rem;left:50%;transform:translateX(-50%);z-index:70;pointer-events:none;transition:opacity .4s;font:500 .7rem/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#2b2118;display:flex;gap:.7rem;align-items:center}
+.w-hint i{width:14px;height:22px;border:1.5px solid currentColor;border-radius:8px;position:relative}
+.w-hint i::after{content:"";position:absolute;left:50%;top:4px;width:2px;height:5px;margin-left:-1px;background:currentColor;border-radius:1px;animation:wd 1.4s ease-in-out infinite}
+@keyframes wd{50%{transform:translateY(6px);opacity:.3}}
+
+/* ---- full panels ---- */
+html.w3d #hello{display:none;padding:clamp(64px,10vh,96px) 0 clamp(70px,10vh,90px);background:var(--bg)}
+html.w3d #hello.on{display:flex;align-items:center}
+html.w3d #hello .wrap{max-width:1300px}
+html.w3d #hello h1{font-size:clamp(2.6rem,min(6.4vw,10.5vh),6rem)}
+html.w3d #hello .lede{margin-top:1rem}
+html.w3d #hello .about-details{margin-top:clamp(1rem,3vh,2rem)}
+
+html.w3d .journey.on{height:100vh}
+html.w3d .journey.on .j-sticky{position:relative;top:auto;height:100%}
+html.w3d .journey.on .j-card{bottom:clamp(4.6rem,9vh,6rem)}
+html.w3d .journey.on .j-card.j-open{top:clamp(9rem,27vh,16rem);bottom:auto}
+
+html.w3d #skills{display:none;padding:clamp(70px,10vh,96px) 0 clamp(60px,9vh,80px)}
+html.w3d #skills.on{display:flex;align-items:center}
+html.w3d #skills .wrap{width:100%}
+html.w3d #skills h2{font-size:clamp(2rem,min(4.6vw,7vh),4.4rem);margin-bottom:.3rem}
+html.w3d #skills .lede{margin:0;font-size:1rem}
+html.w3d .s3{margin-top:1rem}
+html.w3d .s3-stage{aspect-ratio:auto;height:min(58vh,540px);min-height:300px}
+html.w3d .s3-side{gap:.8rem}
+
+html.w3d .u-foot.w-panel{display:none;height:100vh;padding:clamp(80px,12vh,110px) clamp(1.2rem,3vw,3rem) clamp(70px,10vh,90px);flex-direction:column;justify-content:center}
+html.w3d .u-foot.w-panel.on{display:flex}
+html.w3d .u-foot h2{font-size:clamp(3rem,min(13vw,24vh),12rem);margin-bottom:clamp(1.2rem,4vh,3rem)}
+html.w3d .u-foot .base{margin-top:clamp(1.5rem,5vh,4rem)}
+
+/* ---- card panels ---- */
+html.w3d .w-card{padding:clamp(1.3rem,3.2vh,2.4rem) clamp(1.4rem,2.6vw,2.6rem);border-radius:26px;background:var(--bg-2);border:1px solid var(--line)}
+html.w3d .p-head{width:min(780px,88vw);background:var(--bg-2)}
+html.w3d .p-head h2{font-size:clamp(2.2rem,min(5.2vw,8vh),4.6rem)}
+html.w3d .also{margin-top:1.4rem;grid-template-columns:1fr;gap:.6rem}
+
+html.w3d .pcard.w-card{width:min(1060px,90vw);display:none;grid-template-columns:1fr 1.1fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center;transition:none}
+html.w3d .pcard.w-card.on{display:grid}
+html.w3d .pcard.w-card:nth-of-type(even){grid-template-columns:1.1fr 1fr}
+html.w3d .pcard.w-card:not(.hot) .art{order:-1}
+html.w3d .pcard.w-card:nth-of-type(even) .art{order:2}
+html.w3d .pcard .art{margin:0;aspect-ratio:1.25;border:1px solid rgba(243,234,210,.1);background:radial-gradient(60% 60% at 50% 50%,#2a3d2d,#16201a)}
+html.w3d .pcard h3{font-size:clamp(1.7rem,min(3vw,5vh),2.6rem)}
+html.w3d .pcard.hot h3{font-size:clamp(1.8rem,min(3.2vw,5.4vh),2.8rem)}
+html.w3d .pcard:hover{box-shadow:none}
+
+html.w3d .x-panel.w-card{width:min(700px,88vw)}
+html.w3d .x-panel[data-x=a].w-card{width:min(920px,90vw)}
+html.w3d .x-panel h2{font-size:clamp(2rem,min(4vw,6.5vh),3.4rem);margin-bottom:.6rem}
+html.w3d .xp-list li{grid-template-columns:8rem 1fr;padding:.62rem 0}
+html.w3d .xp-list h4{font-size:1rem}
+html.w3d .xp-list p{font-size:.85rem;line-height:1.45}
+html.w3d .xp-list time{font-size:.64rem}
+html.w3d .award{padding:.6rem 0}
+
+html.w3d #ambitions.w-card{width:min(820px,88vw);background:#1c2a1f;border-color:#1c2a1f}
+html.w3d #ambitions .narrow{padding:0;max-width:none}
+html.w3d #beyond.w-card{width:min(1100px,90vw)}
+html.w3d #beyond .wrap{padding:0}
+html.w3d .rv,html.w3d .rv.from-l,html.w3d .rv.from-r{opacity:1;transform:none;transition:none}
+
+@media (max-height:700px){
+  html.w3d .w-card{padding:1.1rem 1.4rem}
+  html.w3d .pcard p{font-size:.88rem;line-height:1.5}
+  html.w3d .xp-list li{padding:.45rem 0}
+  html.w3d .s3-stage{height:50vh}
+}
+
+/* hero fits one screen in the 3D world */
+html.w3d #hello h1{font-size:clamp(2.4rem,min(5.4vw,9vh),5rem)}
+html.w3d #hello .hero-meta{margin-bottom:1rem}
+html.w3d #hello .lede{font-size:clamp(1rem,2.2vh,1.2rem);margin-top:.8rem}
+html.w3d #hello .portrait{height:min(50vh,440px);width:auto;justify-self:end}
+html.w3d #hello .about-details{margin-top:clamp(.8rem,2.4vh,1.6rem)}
+html.w3d #hello .facts{margin:0;grid-template-columns:repeat(2,1fr)}
+html.w3d #hello .facts li{padding:.45rem 0;font-size:.9rem}
+html.w3d #hello .btns{margin:0}
+html.w3d .pcard.hot.w-card{background:#1c2a1f;border-color:#1c2a1f}
+html.w3d .pcard.w-card:not(.hot){background:var(--bg-2)}

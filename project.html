@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en" class="theme-unseen paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4ecd8">
+<title>Cooling Darwin · Design Project — Grant’s ePortfolio</title>
+<meta name="description" content="Cooling Darwin: a three-prototype engineering design project testing green infrastructure to cool Australia’s hottest city. APSC 169, UBC Okanagan.">
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/unseen.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/lens.css">
+<link rel="stylesheet" href="assets/css/nature.css">
+<link rel="stylesheet" href="assets/css/world.css">
+<link rel="stylesheet" href="assets/css/world-project.css">
+<link rel="stylesheet" href="assets/css/paper-green.css">
+<script>(function(){try{var h=document.documentElement;if(false&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){h.className+=' leaf-hold';setTimeout(function(){h.classList.remove('leaf-hold')},4000)}}catch(e){}})()</script>
+<!-- Enables the scroll-driven effects (3D orbit) unless the visitor prefers reduced motion. -->
+<script>(function(){try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.className+=' scroll-fx'}catch(e){}})()</script>
+<script>(function(){try{var d=document.documentElement;if(innerWidth>=900&&innerHeight>=560&&!(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&window.CSS&&CSS.supports&&CSS.supports('perspective','1px')){d.className+=' w3d';setTimeout(function(){if(!d.classList.contains('w3d-ready'))d.classList.remove('w3d')},4000)}}catch(e){}})()</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="u-head"><a class="u-logo" href="index.html">Grant®</a>
+<nav class="u-nav" aria-label="Main"><a href="index.html">Index</a><a href="project.html" aria-current="page">Project</a><a href="reflection.html">Reflection</a></nav>
+<a href="mailto:grantyiu@proton.me" class="u-nav" style="display:inline">Contact</a><button class="u-burger" id="u-burger" type="button">Menu</button></header>
+<div class="u-menu" id="u-menu"><a class="big" href="index.html"><small>01</small>Index</a><a class="big" href="project.html"><small>02</small>Project</a><a class="big" href="reflection.html"><small>03</small>Reflection</a><p>⮡ grantyiu@proton.me</p></div>
+
+<main id="main">
+
+<!-- ================= 3D ORBIT (scroll turns the city 180°, then the page scrolls on) ================= -->
+<section class="orbit" id="orbit" aria-label="Cooling Darwin: 3D city model">
+  <div class="orbit-track">
+    <div class="orbit-stage">
+      <canvas id="cityCanvas" data-orbit width="1600" height="900" tabindex="0" role="img"
+        aria-label="Interactive 3D model of the Darwin city block. Drag left or right to turn it, or use the left and right arrow keys when focused. Use the Existing and With greening buttons to switch scenarios."></canvas>
+      <div class="orbit-ui">
+        <div class="orbit-title">
+          <p class="eyebrow">Design project · APSC 169 · UBC Okanagan · 2026W1</p>
+          <p class="orbit-h" style="font:inherit;margin:0;font-size:clamp(2.4rem,7vw,6rem);line-height:.95">Cooling <em>Darwin</em></p>
+        </div>
+        <div class="city-toggle" role="group" aria-label="City scenario">
+          <button type="button" data-scene="before" aria-pressed="false">Existing</button>
+          <button type="button" data-scene="after" aria-pressed="true">With greening</button>
+        </div>
+        <p class="orbit-next" aria-hidden="true">Keep scrolling ↓</p>
+        <p class="orbit-meter"><span class="orbit-deg" aria-hidden="true">000°</span><span class="orbit-bar" aria-hidden="true"><i></i></span><a class="orbit-skip" href="#hero-text">Skip ↓</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HERO TEXT ================= -->
+<section class="cs-head" id="hero-text">
+ <div class="cs-wrap">
+  <div class="cs-crumb"><span>Projects/</span><span>Design project · APSC 169</span></div>
+  <h1 class="cs-title rv">Cooling <em class="uline">Darwin<svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></em></h1>
+  <p class="cs-pen"><span class="pen">three prototypes, one hot city, a lot of sketches</span></p>
+  <div class="cs-meta rv">
+   <div><h3>Project overview</h3><p class="ov">Darwin averages about 30&nbsp;°C year-round and feels closer to 40&nbsp;°C. We asked how to cool its people without worsening the climate, then built and tested three prototypes, each aimed at the weakest point of the last.</p></div>
+   <div><h3>Tools</h3><ul><li>Spreadsheet model</li><li>Calculation model</li><li>Blender 4.1</li><li>Video &amp; motion</li></ul></div>
+   <div><h3>Date</h3><p>Sep – Dec 2026</p></div>
+   <div><h3>Team</h3><p>Team of 5<br>Green infrastructure</p></div>
+   <div><h3>Course</h3><p>UBC Okanagan<br><a href="#role">My role</a></p></div>
+  </div>
+ </div>
+ <figure class="cs-wrap cs-hero-img rv"><img width="1149" height="835" loading="lazy" decoding="async" src="assets/img/overview.jpg" alt="Eye-level 3D render of a Darwin-style city with green towers, planted podium roofs and street trees"><figcaption>Prototype 3: the finished “after” city in Blender. Scroll to see how it got here.</figcaption></figure>
+</section>
+<section class="cs-wrap cs-split"><h2>Project objectives</h2><div><p class="big">Cooling that doesn’t add to the problem.</p><p>About 96% of Darwin already has air conditioning, which is expensive and energy-hungry. We set out to find cooling that is cheap, low-energy, safe for vulnerable people, and able to survive both the wet and dry seasons.</p></div></section>
+<section class="cs-wrap cs-split"><h2>The results</h2><div><p class="big">What the models say, and what we still have to prove.</p>
+ <div class="cs-results" style="margin-top:2rem;grid-template-columns:1fr 1fr">
+  <div><b>3</b><span>prototypes, from a spreadsheet to a scaled 3D city</span></div>
+  <div><b>82%</b><span>modelled cut in heat entering a green shelter</span></div>
+  <div><b>33–41 L</b><span>per day of dry-season water the shelter roof needs: the weak point</span></div>
+  <div><b>~20%</b><span>shade in our reduced 3D render, versus the 90% first assumed</span></div></div></div></section>
+
+<!-- ================= CONTENTS ================= -->
+<nav class="toc" aria-label="Contents">
+  <div class="shell">
+    <p class="toc-title">Contents</p>
+    <ol>
+      <li><a href="#journey"><span>01</span>Design evolution</a></li>
+      <li><a href="#problem"><span>02</span>Problem &amp; requirements</a></li>
+      <li><a href="#selection"><span>03</span>Ideation &amp; selection</a></li>
+      <li><a href="#p1"><span>04</span>Prototype 1</a></li>
+      <li><a href="#p2"><span>05</span>Prototype 2</a></li>
+      <li><a href="#p3"><span>06</span>Prototype 3</a></li>
+      <li><a href="#results"><span>07</span>Results</a></li>
+      <li><a href="#role"><span>08</span>My role</a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- ================= VIDEO ================= -->
+<section class="alt" style="padding-top:3rem;padding-bottom:3rem">
+  <div class="wrap">
+    <div class="video rv">
+      <iframe src="https://www.youtube-nocookie.com/embed/U7ZkPOmdCDw" title="Cooling Darwin team design video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+    <p class="small" style="margin-top:.8rem"><b>Team design video.</b> I edited the whole video, created its graphics, recorded the narration, and rendered and recorded the Blender prototype footage. <a href="https://youtu.be/U7ZkPOmdCDw">Watch on YouTube ↗</a></p>
+  </div>
+</section>
+
+<!-- ================= SHORT STORY (scrolls sideways) ================= -->
+<section class="hs" id="short">
+  <div class="hs-pin">
+    <div class="hs-track">
+      <div class="hs-lead rv"><p class="eyebrow">The short version</p><h2>What we did, why, and how</h2><p class="lede">Three cards, one story. Keep scrolling and they slide past.</p></div>
+      <article class="hs-card wide rv"><span class="tag">What · outcome</span><h3>A green plan for a hot city</h3><p>We tested a mix of street trees, shaded bus stops, parks, and green roofs and walls. We also designed a small <strong>green heat shelter</strong> for bus stops, schools and aged-care homes.</p>
+        <p>The models say it can work if the plants are watered. They also show that water supply and real tree shade are the two things we still have to prove.</p></article>
+      <article class="hs-card wide rv"><span class="tag">Why · objectives</span><h3>Cooling that doesn’t add to the problem</h3><p>About 96% of Darwin already has air conditioning, which is expensive and energy-hungry. We set out to find cooling that is cheap, low-energy, safe for vulnerable people and able to survive the wet and dry seasons.</p></article>
+      <article class="hs-card wide rv"><span class="tag">How · process &amp; role</span><h3>Plan, choose, then test three times</h3><p>We wrote requirements, generated 20 ideas, scored them in a decision matrix, then prototyped. I built Prototype&nbsp;1, modelled the bus stop and park in the Blender city, and edited the video. <a href="#role">Details below.</a></p></article>
+
+    </div>
+    <div class="hs-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY (scrolls sideways) ================= -->
+<section class="hs alt" id="journey">
+  <div class="hs-pin">
+    <div class="hs-track">
+      <div class="hs-lead rv"><p class="eyebrow">Design evolution</p><h2>Every step changed the next one</h2><p class="lede">The final design isn’t the interesting part. How we got there is. Each stage ended by finding something wrong or unproven, and that finding set the next stage.</p></div>
+      <article class="hs-card rv"><span class="dot">R1</span><h4>Plan &amp; define the problem</h4><p>Research on Darwin’s climate, team roles, milestones.</p><span class="found">Problem framed: cheap, low-energy, accessible cooling.</span></article>
+      <article class="hs-card rv"><span class="dot">R2</span><h4>Requirements &amp; stakeholders</h4><p>Five design requirements, five evaluation criteria, a Gantt chart and a stakeholder analysis.</p><span class="found">Residents and the City of Darwin are the primary stakeholders.</span></article>
+      <article class="hs-card rv"><span class="dot">R3</span><h4>Ideate, score, stress-test</h4><p>20 ideas via brainstorming, SCAMPER, C-sketching and a gallery review, then a weighted decision matrix and sensitivity analysis.</p><span class="found">Desiccant, high-albedo and green solutions made the shortlist; green was the most consistent across weightings.</span></article>
+      <article class="hs-card rv"><span class="dot">P1</span><h4>Prototype 1: city-scale calculation model</h4><p>Which green measure gives the most cooling per dollar?</p><span class="found">Street trees on busy footpaths win, but there was no buildable design, and water and shade were assumptions.</span></article>
+      <article class="hs-card rv"><span class="dot">P2</span><h4>Prototype 2: one green heat shelter</h4><p>Tested the riskiest question: can plants survive and keep a shelter cool on a realistic water supply?</p><span class="found">Yes with water and a façade (−82%). Without water the roof is as hot as a bare one.</span></article>
+      <article class="hs-card rv"><span class="dot">P3</span><h4>Prototype 3: scaled Blender city</h4><p>Placed everything in a before/after 3D model of a Darwin-style city.</p><span class="found">Rendered shade was ~20%, not 90%. We report the cooling as a lower bound and flag what to verify on site.</span></article>
+
+    </div>
+    <div class="hs-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">01 · Problem &amp; requirements</p>
+      <h2>What “<em class="mark">good<svg class="sk-o" viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M14 40C6 16 55 5 92 7c42 2 68 14 60 32-8 20-52 28-92 24C26 59 4 50 10 32 14 20 40 12 60 10"/></svg></em>” had to mean</h2>
+    </div>
+    <div class="pair rv">
+      <div class="plain">
+        <h4>In plain terms</h4>
+        <p>Darwin is hot <em>and</em> sticky, which stops the body cooling itself. Temperatures have risen about 1.5&nbsp;°C since 1910, and the usual fix (air conditioning) uses a lot of energy.</p>
+        <p>I wrote the project’s requirements and the stakeholder analysis, so that “does it work?” had a clear, measurable answer.</p>
+      </div>
+      <div class="eng">
+        <h4>For engineers · design requirements (Report 2)</h4>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>ID</th><th>Requirement</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">DR1</td><td>Cooling performance</td><td>≥ 2&nbsp;°C local air or surface temperature reduction</td></tr>
+            <tr><td class="mono">DR2</td><td>Climate suitability</td><td>Works at ≥ 30&nbsp;°C with high humidity</td></tr>
+            <tr><td class="mono">DR3</td><td>Safety &amp; accessibility</td><td>Safe for vulnerable users; no hazards</td></tr>
+            <tr><td class="mono">DR4</td><td>Sustainability</td><td>Low energy and water use</td></tr>
+            <tr><td class="mono">DR5</td><td>Reliability</td><td>Consistent cooling; manageable maintenance</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small" style="margin:.8rem 0 0">Evaluation criteria: cooling effectiveness · cost-effectiveness · environmental impact · ease of implementation · stakeholder satisfaction.</p>
+      </div>
+    </div>
+    <div class="fig-row cols-2 rv">
+      <figure>
+        <img width="1400" height="1456" decoding="async" src="assets/img/stakeholders.jpg" alt="Venn diagram of stakeholders across power, urgency and legitimacy; residents and the City of Darwin sit in the centre" loading="lazy">
+        <figcaption><b>Fig 1</b>Stakeholder salience model (Power · Urgency · Legitimacy). Residents of Darwin and the City of Darwin hold all three attributes, so they are our primary stakeholders. <i>Report 2.</i></figcaption>
+      </figure>
+      <figure>
+        <img width="1400" height="1010" decoding="async" src="assets/img/wbs.jpg" alt="Work breakdown structure showing six project phases" loading="lazy">
+        <figcaption><b>Fig 2</b>Work breakdown structure for the project, Sep 15 – Dec 9, 2026: six phases from planning to handover, and the Gantt chart I made schedules its tasks. <i>Report 2.</i></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 IDEATION ================= -->
+<section class="alt" id="selection">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">02 · Ideation &amp; selection</p>
+      <h2>Twenty ideas, three finalists, one choice</h2>
+      <p class="lede">We diverged on purpose (brainstorming, SCAMPER, C-sketching, gallery review) before narrowing with numbers, not just votes.</p>
+    </div>
+
+    <div class="iw-pin rv">
+    <div class="iwall" id="ideaWall" tabindex="0" role="region" aria-label="Wall of concept sketches. Drag in any direction, or use the arrow keys, to keep exploring.">
+      <div class="iw-layer" aria-hidden="false"><div class="iw-tile"><figure class="iw-card"><img width="1211" height="895" decoding="async" src="assets/img/sk-slant.jpg" alt="Sketch of a slanted solar roof house with shade trees" draggable="false"><figcaption><b>A</b>Slanted solar roof with shade trees.</figcaption></figure><figure class="iw-card"><img width="1185" height="859" decoding="async" src="assets/img/sk-desiccant.jpg" alt="Sketch of a solar desiccant cooling system" draggable="false"><figcaption><b>B</b>Solar desiccant-cooling system: dry the air, then cool it.</figcaption></figure><figure class="iw-card"><img width="595" height="420" decoding="async" src="assets/img/sk-mist.jpg" alt="Sketch of water misting between two buildings over a pedestrian" draggable="false"><figcaption><b>C</b>Misting between buildings.</figcaption></figure><figure class="iw-card"><img width="490" height="542" decoding="async" src="assets/img/sk-trees.jpg" alt="Sketch of tree canopies along a road" draggable="false"><figcaption><b>D</b>Tree canopies over roads and sidewalks.</figcaption></figure><figure class="iw-card"><img width="660" height="507" decoding="async" src="assets/img/sk-clay.jpg" alt="Sketch of stacked clay tubes with airflow" draggable="false"><figcaption><b>E</b>Evaporative clay-tube walls.</figcaption></figure><figure class="iw-card"><img width="617" height="543" decoding="async" src="assets/img/sk-evap.jpg" alt="Sketch of a solar-powered evaporative cooler with water tank and cold mist" draggable="false"><figcaption><b>F</b>Solar-powered water-based cooling.</figcaption></figure><figure class="iw-card"><img width="497" height="435" decoding="async" src="assets/img/sk-dome.jpg" alt="Sketch of a shade dome over a city skyline" draggable="false"><figcaption><b>G</b>The wild one: a shade dome over a whole city.</figcaption></figure><figure class="iw-card"><img width="487" height="532" decoding="async" src="assets/img/sk-white.jpg" alt="Sketch of a house with a light-coloured roof reflecting sunlight" draggable="false"><figcaption><b>H</b>Reflective, light-coloured roof.</figcaption></figure><figure class="iw-card"><img width="448" height="400" decoding="async" src="assets/img/sk-cave.jpg" alt="Sketch of a cave dwelling cut into a hillside" draggable="false"><figcaption><b>I</b>Cave dwelling: earth as insulation.</figcaption></figure></div></div>
+    </div>
+    </div>
+    <p class="small rv" style="margin-top:.2rem"><b>Fig 3</b> A sample of concept sketches from the 20-idea long list (Report 3), generated through C-sketching and the gallery method. I worked on ideation and wrote up solution descriptions.</p>
+
+    <div class="grid g2 rv" style="margin-top:3rem;align-items:start">
+      <div class="chart">
+        <h4>Weighted decision matrix: total score</h4>
+        <p class="sub">Out of 100. Weights: cooling 30% · initial cost 25% · environment 15% · ease of implementation, maintenance cost, climate adaptability 10% each.</p>
+        <div class="bars">
+          <div class="bar"><span class="lbl">Solar desiccant ★</span><div class="track"><div class="fill" data-w="76.92"></div></div><span class="val">76.9</span></div>
+          <div class="bar"><span class="lbl">High albedo ★</span><div class="track"><div class="fill" data-w="68.5"></div></div><span class="val">68.5</span></div>
+          <div class="bar"><span class="lbl">Solar air-con</span><div class="track"><div class="fill mute" data-w="66.75"></div></div><span class="val">66.8</span></div>
+          <div class="bar"><span class="lbl">Green solutions ★</span><div class="track"><div class="fill" data-w="61.08"></div></div><span class="val">61.1</span></div>
+          <div class="bar"><span class="lbl">Solar chimney</span><div class="track"><div class="fill mute" data-w="60.17"></div></div><span class="val">60.2</span></div>
+          <div class="bar"><span class="lbl">Double-roofed shelter</span><div class="track"><div class="fill mute" data-w="58.17"></div></div><span class="val">58.2</span></div>
+          <div class="bar"><span class="lbl">Clay-tube walls</span><div class="track"><div class="fill mute" data-w="54.33"></div></div><span class="val">54.3</span></div>
+        </div>
+        <p class="chart-note">★ = shortlisted. I refined the matrix and ran the criteria-based ranking.</p>
+      </div>
+      <div>
+        <h4>Sensitivity analysis: do the ranks hold?</h4>
+        <p class="small">I re-ran the matrix four ways, shifting weight toward cost, environment or cooling. Rank 1 = best.</p>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>Solution</th><th class="num">Base</th><th class="num">Cost</th><th class="num">Env.</th><th class="num">Cool</th><th class="num">Avg</th></tr></thead>
+          <tbody>
+            <tr><td>Solar desiccant</td><td class="num">1</td><td class="num">1</td><td class="num">4</td><td class="num">1</td><td class="num">1.75</td></tr>
+            <tr><td>High albedo</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">4</td><td class="num">2.25</td></tr>
+            <tr><td><b>Green solutions</b></td><td class="num">4</td><td class="num">5</td><td class="num">3</td><td class="num">3</td><td class="num"><b>3.75</b></td></tr>
+            <tr><td>Solar air-con</td><td class="num">3</td><td class="num">4</td><td class="num">7*</td><td class="num">2</td><td class="num">4.00</td></tr>
+            <tr><td>Solar chimney</td><td class="num">5</td><td class="num">3</td><td class="num">5</td><td class="num">6</td><td class="num">4.75</td></tr>
+            <tr><td>Double-roofed shelter</td><td class="num">6</td><td class="num">7</td><td class="num">2</td><td class="num">5</td><td class="num">5.00</td></tr>
+            <tr><td>Clay-tube walls</td><td class="num">7</td><td class="num">6</td><td class="num">7*</td><td class="num">7</td><td class="num">6.75</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small" style="margin-top:.6rem">* tied. “Avg” is the mean of the four ranks.</p>
+      </div>
+    </div>
+
+    <div class="callout rv">
+      <b class="k">Decision</b>
+      <p>Green solutions weren’t first on the baseline matrix. Desiccant cooling was. But in the sensitivity analysis green’s rank barely moved (3rd to 5th across the four weightings), and it climbed to 3rd when environmental impact or cooling mattered most. In Report&nbsp;4 we tested all three finalists on paper and chose <strong>green</strong> for three reasons: it works year-round, needs no external power, and fits existing city infrastructure.</p>
+    </div>
+
+    <div class="fig-row cols-3 rv" style="margin-top:2rem">
+      <figure><img width="1008" height="536" decoding="async" src="assets/img/concept-desiccant.jpg" alt="Line sketch of the solar desiccant concept" loading="lazy"><figcaption><b>Fig 4a</b>Finalist: solar desiccant. Warm, humid air → dehumidifier → cooling chamber. Strong cooling, but it needs power and sun.</figcaption></figure>
+      <figure><img width="788" height="410" decoding="async" src="assets/img/concept-albedo.jpg" alt="Line sketch of the high-albedo concept" loading="lazy"><figcaption><b>Fig 4b</b>Finalist: high-albedo coatings reflect sunlight but don’t reduce humidity, and they push heat onto pedestrians.</figcaption></figure>
+      <figure><img width="1019" height="514" decoding="async" src="assets/img/concept-green.jpg" alt="Line sketch of vine walls and rooftop gardens" loading="lazy"><figcaption><b>Fig 4c</b>Chosen: green solutions (street trees, parks, vine walls, rooftop gardens), with no moving parts and no power.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 PROTOTYPE 1 ================= -->
+<section id="p1">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">03 · Prototype 1 <span class="mine">I built this</span></p>
+      <h2>Where should green go first?</h2>
+    </div>
+    <div class="pair rv">
+      <div class="plain">
+        <h4>In plain terms</h4>
+        <p>Before building anything, I built a spreadsheet “virtual city” to compare trees, shaded bus stops, parks, green walls and green roofs: how much cooling, how much water, how much money.</p>
+        <p><strong>Result:</strong> trees along busy footpaths give the most cooling per dollar. Green roofs save the most building energy.</p>
+      </div>
+      <div class="eng">
+        <h4>For engineers · model &amp; riskiest assumption</h4>
+        <div class="eq">R = H × f<sub>s</sub> × ΔWBGT  ·  H = 780 h/yr × pedestrians/h</div>
+        <ul>
+          <li>Baseline: 1 km footpath, trees at 8 m spacing = <b>125 trees</b>; 400 pedestrians/h; shaded fraction <i>f<sub>s</sub></i> = 90%; ΔWBGT = 2.0&nbsp;K.</li>
+          <li><b>R = 561,600 K·person-h/yr</b> at about A$16,934/yr (≈ 33.2 units of heat relief per A$).</li>
+          <li>Riskiest assumption: that trees shade 90% of exposure time and cut WBGT by 2.0&nbsp;K. The model is theoretical, not measured.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g2 rv" style="align-items:start">
+      <div class="chart">
+        <h4>Heat relief by location</h4>
+        <p class="sub">K·person-hours per year, 1 km of street trees. A$ per unit of relief in brackets.</p>
+        <div class="bars">
+          <div class="bar"><span class="lbl">Busy footpath (400/h)</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">561,600<br>(0.030)</span></div>
+          <div class="bar"><span class="lbl">Bus-stop coverage (100/h)</span><div class="track"><div class="fill" data-w="25"></div></div><span class="val">140,400<br>(0.121)</span></div>
+          <div class="bar"><span class="lbl">1 ha green space</span><div class="track"><div class="fill" data-w="15.6"></div></div><span class="val">87,600<br>(0.241)</span></div>
+          <div class="bar"><span class="lbl">Quiet suburban street (30/h)</span><div class="track"><div class="fill mute" data-w="7.5"></div></div><span class="val">42,120<br>(0.402)</span></div>
+        </div>
+        <p class="chart-note">Put trees where people actually walk.</p>
+      </div>
+      <div class="chart">
+        <h4>How sensitive is the answer?</h4>
+        <p class="sub">Annual heat relief under three shade/WBGT assumptions.</p>
+        <div class="bars">
+          <div class="bar"><span class="lbl">Conservative (70%, 1 K)</span><div class="track"><div class="fill cool" data-w="23.3"></div></div><span class="val">218,400</span></div>
+          <div class="bar"><span class="lbl">Baseline (90%, 2 K)</span><div class="track"><div class="fill" data-w="60"></div></div><span class="val">561,600</span></div>
+          <div class="bar"><span class="lbl">Optimistic (100%, 3 K)</span><div class="track"><div class="fill heat" data-w="100"></div></div><span class="val">936,000</span></div>
+        </div>
+        <p class="chart-note">A 4× spread. This is why the assumption, not the arithmetic, was the risk.</p>
+      </div>
+    </div>
+
+    <div class="fig-row cols-12 rv" style="margin-top:1.6rem;align-items:center">
+      <figure>
+        <img width="940" height="438" decoding="async" src="assets/img/p1-model.jpg" alt="Screenshot of the Prototype 1 spreadsheet model with inputs, scenarios and building treatment tables" loading="lazy">
+        <figcaption><b>Fig 5</b>Prototype 1 spreadsheet: inputs, shade scenarios, water scenarios, heat relief by location and building treatments. Everything recalculates from the inputs, so assumptions can be stress-tested.</figcaption>
+      </figure>
+      <div class="scroll"><table class="tbl">
+        <caption class="small" style="text-align:left;padding-bottom:.5rem"><b>Building treatments</b> (energy saving, not pedestrian cooling)</caption>
+        <thead><tr><th>Treatment</th><th class="num">A$/m²</th><th class="num">kWh/m²/yr</th><th class="num">kWh per A$</th></tr></thead>
+        <tbody>
+          <tr><td>Green roof</td><td class="num">400</td><td class="num">44.0</td><td class="num">0.11</td></tr>
+          <tr><td>East/west wall</td><td class="num">200</td><td class="num">10.5</td><td class="num">0.05</td></tr>
+          <tr><td>North wall</td><td class="num">200</td><td class="num">6.6</td><td class="num">0.03</td></tr>
+          <tr><td>South wall</td><td class="num">200</td><td class="num">4.2</td><td class="num">0.02</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="callout rv">
+      <b class="k">What it taught us → what changed</b>
+      <p>The model showed <em>where</em> green pays off, but not <em>whether it can be built and kept alive</em>. It ignored roof structure and drainage, and its water estimate (49.4&nbsp;kL per tree per year) was a single annual average in a climate where ~94% of rain falls November–April. Prototype&nbsp;2 had to test one real design against the water question.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 PROTOTYPE 2 ================= -->
+<section class="alt" id="p2">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">04 · Prototype 2</p>
+      <h2>Can a green shelter survive, and still cool?</h2>
+    </div>
+    <div class="pair rv">
+      <div class="plain">
+        <h4>In plain terms</h4>
+        <p>We designed a small shaded bus-stop-style shelter with a plant-covered roof and plant-covered walls. Then we modelled one hot wet-season day, one hot dry-season day, and a late-dry-season day with no rain and no watering.</p>
+        <p><strong>Result:</strong> with its plants watered and the façade in place, the shelter let in about 80% less heat than a bare one. With no water, the roof stopped cooling.</p>
+      </div>
+      <div class="eng">
+        <h4>For engineers · what was tested</h4>
+        <ul>
+          <li>Riskiest assumption: plants survive and cool in Darwin’s wet/dry climate on a <i>realistic</i> water supply and upkeep.</li>
+          <li>Heat flow: <span class="mono">q = (T<sub>surface</sub> − T<sub>inside</sub>) / R<sub>total</sub></span>; evapotranspiration cooling <span class="mono">Q<sub>ET</sub> = E · L<sub>v</sub></span> (L<sub>v</sub> ≈ 2.45 MJ/kg); water balance against rainfall and storage; plant-suitability screening.</li>
+          <li>Pass criteria (set before testing): (a) ≥ 50% heat-flow cut in <i>every</i> scenario, (b) dry-season roof irrigation ≤ 50 L/day, (c) ≥ 2 species pass screening.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fig-row cols-3 rv">
+      <figure><img width="1400" height="931" decoding="async" src="assets/img/p2-shelter.jpg" alt="Illustration of the green heat shelter with green roof, green façade, shaded bench and rainwater tank" loading="lazy"><figcaption><b>Fig 6</b>The shelter: green roof, green façade on the sun-facing side, shaded bench and a rainwater tank feeding drip irrigation.</figcaption></figure>
+      <figure><img width="1013" height="564" decoding="async" src="assets/img/p2-layers.jpg" alt="Cross-section of green roof layers from plants down to roof deck" loading="lazy"><figcaption><b>Fig 7</b>Roof layers, top to bottom: plants, lightweight growing medium, drainage layer, root barrier, waterproof membrane, roof deck.</figcaption></figure>
+      <figure class="dark-img"><img width="1002" height="590" decoding="async" src="assets/img/p2-map.jpg" alt="Concept map of green solutions: types, how they cool, benefits and challenges" loading="lazy"><figcaption><b>Fig 8</b>Concept map used to organise the physics: shading, insulation and evapotranspiration, and the challenges (plant choice, water, wet/dry seasons).</figcaption></figure>
+    </div>
+
+    <div class="grid g2 rv" style="margin-top:2rem;align-items:start">
+      <div class="chart">
+        <h4>Heat flow into the shelter</h4>
+        <p class="sub">W per m² of floor, calculated daily means.</p>
+        <div class="group-lbl">Wet season (Feb)</div>
+        <div class="bars">
+          <div class="bar"><span class="lbl">Bare roof</span><div class="track"><div class="fill mute" data-w="75.5"></div></div><span class="val">90.6</span></div>
+          <div class="bar"><span class="lbl">Green roof</span><div class="track"><div class="fill" data-w="59.2"></div></div><span class="val">71.0 (−22%)</span></div>
+          <div class="bar"><span class="lbl">Roof + façade</span><div class="track"><div class="fill cool" data-w="13.8"></div></div><span class="val">16.5 (−82%)</span></div>
+        </div>
+        <div class="group-lbl">Dry season (Sep)</div>
+        <div class="bars">
+          <div class="bar"><span class="lbl">Bare roof</span><div class="track"><div class="fill mute" data-w="94.5"></div></div><span class="val">113.4</span></div>
+          <div class="bar"><span class="lbl">Green roof</span><div class="track"><div class="fill" data-w="72.6"></div></div><span class="val">87.1 (−23%)</span></div>
+          <div class="bar"><span class="lbl">Roof + façade</span><div class="track"><div class="fill cool" data-w="17.3"></div></div><span class="val">20.7 (−82%)</span></div>
+        </div>
+        <div class="group-lbl">Late dry, no water (Oct)</div>
+        <div class="bars">
+          <div class="bar"><span class="lbl">Bare roof</span><div class="track"><div class="fill mute" data-w="96.7"></div></div><span class="val">116.0</span></div>
+          <div class="bar"><span class="lbl">Green roof</span><div class="track"><div class="fill heat" data-w="81.2"></div></div><span class="val">97.4 (−16%)</span></div>
+          <div class="bar"><span class="lbl">Roof + façade</span><div class="track"><div class="fill cool" data-w="24.7"></div></div><span class="val">29.6 (−74%)</span></div>
+        </div>
+        <p class="chart-note">Roof alone helps little (open west side lets sun in). The façade does the heavy lifting. If it blocked 50% of the sun instead of 80%, the February cut would drop from 82% to about 59%.</p>
+      </div>
+
+      <div>
+        <h4>Water balance, 12 m² roof</h4>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>Season</th><th class="num">Demand L/m²/d</th><th class="num">Rain L/m²/d</th><th class="num">Shortfall L/d</th></tr></thead>
+          <tbody>
+            <tr><td>Wet (Feb)</td><td class="num">2.47</td><td class="num">13.30</td><td class="num">0 (surplus)</td></tr>
+            <tr><td>Dry (Sep)</td><td class="num">3.30</td><td class="num">0.56</td><td class="num">32.9</td></tr>
+            <tr><td>Late dry (Oct)</td><td class="num">3.43</td><td class="num">0.00</td><td class="num">41.1</td></tr>
+          </tbody>
+        </table></div>
+        <h4 style="margin-top:1.6rem">Plant screening</h4>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>Species</th><th>Reason</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><i>Sesuvium portulacastrum</i> (roof)</td><td>Native groundcover, low water need</td><td><span class="chip ok">Pass</span></td></tr>
+            <tr><td><i>Jasminum didymum</i> (façade)</td><td>Native woody climber</td><td><span class="chip ok">Pass</span></td></tr>
+            <tr><td><i>Clitoria ternatea</i> (butterfly pea)</td><td>Environmental weed in NT</td><td><span class="chip no">Fail</span></td></tr>
+          </tbody>
+        </table></div>
+        <h4 style="margin-top:1.6rem">Pass criteria</h4>
+        <div class="scroll"><table class="tbl">
+          <tbody>
+            <tr><td>(a) ≥ 50% heat cut in every scenario</td><td>74–82% with façade</td><td><span class="chip ok">Met</span></td></tr>
+            <tr><td>(b) Roof irrigation ≤ 50 L/day</td><td>33–41 L/day</td><td><span class="chip ok">Met</span></td></tr>
+            <tr><td>(c) ≥ 2 species pass</td><td>2 of 3</td><td><span class="chip ok">Met</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="callout rv">
+      <b class="k">What it taught us → what changed</b>
+      <p>Water is the weak point: without it, the green roof surface (37.0&nbsp;°C) was no cooler than a bare one (36.8&nbsp;°C). And one shelter says nothing about how shelters, trees, parks and buildings work together across a city. Prototype&nbsp;3 moved up to city scale, while carrying the water risk forward honestly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 PROTOTYPE 3 ================= -->
+<section id="p3">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">05 · Prototype 3 <span class="mine">I built the bus stop &amp; park</span></p>
+      <h2>A before-and-after city in Blender</h2>
+    </div>
+    <div class="pair rv">
+      <div class="plain">
+        <h4>In plain terms</h4>
+        <p>We built two versions of the same Darwin-style city, one as it is and one with green bus stops, a green park, a shaded mall walkway and green roofs and walls. Same cameras, same sun. Move the lens over each scene to see the green city appear inside the existing one. Switch between the thermal and render views.</p>
+        <p>I modelled the <strong>green bus stop</strong> and the <strong>green space</strong>, then rendered and recorded the scene for the video.</p>
+      </div>
+      <div class="eng">
+        <h4>For engineers · setup</h4>
+        <ul>
+          <li>Blender 4.1, EEVEE render engine, Nishita sky texture; Darwin at 12.46°&nbsp;S, 130.84°&nbsp;E, solar noon on 21 Dec (sun elevation ≈ 79°).</li>
+          <li>Native, cyclone-tolerant trees: 8&nbsp;m canopy, 6&nbsp;m crown height, 8&nbsp;m spacing (as in Prototype 1).</li>
+          <li>Representative high-, mid- and low-rise buildings and a mall, since Darwin has 44 high-rise buildings.</li>
+          <li>Blender models light and shadow, not temperature, so cooling is still calculated with R = H × f<sub>s</sub> × ΔWBGT, now using the <i>rendered</i> shade fraction.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-head rv" style="margin-top:clamp(2.4rem,4vw,3.6rem);margin-bottom:0">
+      <p class="eyebrow">Before → after · same cameras, same sun</p>
+      <h3>Move the lens</h3>
+    </div>
+    <div class="lens rv" id="lens"><noscript><p>Enable JavaScript for the interactive before/after lens. Images: assets/img/*-before.jpg and *-after.jpg.</p></noscript></div>
+
+    <p class="small rv" style="margin:clamp(2rem,4vw,3rem) 0 .8rem"><b>Close-ups · green bus stop</b></p>
+    <div class="fig-row cols-3 rv">
+      <figure><img width="1051" height="620" decoding="async" src="assets/img/shelter3d-a.jpg" alt="Green bus stop front view with solar panels on a planted roof" loading="lazy"><figcaption><b>Fig 10a</b>Planted roof with solar panels, open side with bench.</figcaption></figure>
+      <figure><img width="815" height="520" decoding="async" src="assets/img/shelter3d-b.jpg" alt="Green bus stop corner view showing climbing plants on slatted wall" loading="lazy"><figcaption><b>Fig 10b</b>Climbing plants on a slatted trellis wall.</figcaption></figure>
+      <figure><img width="1046" height="700" decoding="async" src="assets/img/shelter3d-c.jpg" alt="Green bus stop interior view with bench and slatted wall" loading="lazy"><figcaption><b>Fig 10c</b>Inside: bench in shade, façade on the afternoon-sun side.</figcaption></figure>
+    </div>
+
+    <p class="small rv" style="margin:clamp(2rem,4vw,3rem) 0 .8rem"><b>Close-ups · green space</b></p>
+    <div class="fig-row cols-3 rv">
+      <figure><img width="1341" height="584" decoding="async" src="assets/img/park-a.jpg" alt="Park model seen from above with winding path" loading="lazy"><figcaption><b>Fig 12a</b>Park layout: winding path and planting beds.</figcaption></figure>
+      <figure><img width="1281" height="590" decoding="async" src="assets/img/park-b.jpg" alt="Park model with trees and street lamps" loading="lazy"><figcaption><b>Fig 12b</b>Trees, lighting and seating.</figcaption></figure>
+      <figure><img width="1400" height="577" decoding="async" src="assets/img/park-c.jpg" alt="Park model with fountain and trees" loading="lazy"><figcaption><b>Fig 12c</b>Central water feature and canopy trees.</figcaption></figure>
+    </div>
+
+    <div class="fig-row cols-12 rv" style="margin-top:2rem;align-items:center">
+      <figure><img width="724" height="784" decoding="async" src="assets/img/topdown.jpg" alt="Top-down view of the city model with trees scattered between buildings and a central road" loading="lazy"><figcaption><b>Fig 15</b>Top-down layout of the city model: park, mall and street trees around the main road.</figcaption></figure>
+      <div class="card">
+        <span class="tag">Five solutions in the scene</span>
+        <ul style="margin:0;padding-left:1.1rem">
+          <li><b>Green bus stops:</b> the Prototype&nbsp;2 shelter, plus shade trees and trellis.</li>
+          <li><b>Green space:</b> trees and ground plants over open ground.</li>
+          <li><b>Green mall:</b> planted roof and façades, shaded forecourt and walkway.</li>
+          <li><b>Green roofs:</b> vegetation on suitable roofs (cool-roof coating as the low-cost comparison).</li>
+          <li><b>Green walls:</b> climbers or panels on east/west faces.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g2 rv" style="margin-top:3rem;align-items:start">
+      <div class="chart">
+        <h4>The honest result: shade fraction</h4>
+        <p class="sub">Share of the footpath in shade at solar noon.</p>
+        <div class="bars">
+          <div class="bar"><span class="lbl">Assumed in Prototype 1</span><div class="track"><div class="fill heat" data-w="90"></div></div><span class="val">90%</span></div>
+          <div class="bar"><span class="lbl">Green mall walkway (trellis)</span><div class="track"><div class="fill cool" data-w="75"></div></div><span class="val">70–80%</span></div>
+          <div class="bar"><span class="lbl">Busy footpath, from render</span><div class="track"><div class="fill" data-w="20"></div></div><span class="val">15–25%</span></div>
+          <div class="bar"><span class="lbl">Park, from render</span><div class="track"><div class="fill mute" data-w="10"></div></div><span class="val">8–12%</span></div>
+        </div>
+        <p class="chart-note">Heat relief on the busiest footpath falls from 561,600 to <b>124,800 K·person-h/yr</b> (93,600–156,000), about 78% lower than Prototype 1.</p>
+      </div>
+      <div class="callout" style="margin-top:0">
+        <b class="k">Limitation, stated plainly</b>
+        <p>Rendering the full layout of 125 trees per km created too many mesh objects for the scene to run, so we used a representative number of trees. The shade fractions therefore understate the full layout, and 124,800 is a <strong>lower bound</strong>, not a prediction. The model also simplifies plant growth, wind and humidity.</p>
+        <p>The 90% shade and 2.0&nbsp;K WBGT reduction remain <strong>unverified</strong>. The next step is a site test with a WBGT meter, loggers and a pedestrian counter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 RESULTS ================= -->
+<section class="alt" id="results">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">06 · Where we landed</p>
+      <h2>Results against our own requirements</h2>
+      <p class="lede">Checking Prototype 2 against the Report 2 criteria. “Met” only where the model proved it; everything else is flagged for testing.</p>
+    </div>
+    <div class="scroll rv"><table class="tbl">
+      <thead><tr><th>Requirement</th><th>Target</th><th>Evidence</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Cooling performance</td><td>Heat flow cut ≥ 50%</td><td>82% (wet &amp; dry), 74% without water, with façade; roof alone 16–23%</td><td><span class="chip ok">Met · modelled</span></td></tr>
+        <tr><td>Climate suitability</td><td>Plants survive wet &amp; dry</td><td>NT natives; dry season needs irrigation</td><td><span class="chip part">Partly</span></td></tr>
+        <tr><td>Safety &amp; accessibility</td><td>Safe for vulnerable users</td><td>Step-free, no thorns, no electrics; not user-tested</td><td><span class="chip part">Partly</span></td></tr>
+        <tr><td>Sustainability</td><td>No mechanical cooling; roof ≤ 50 L/day</td><td>33–41 L/day roof; 57–66 L/day with façade</td><td><span class="chip part">Partly</span></td></tr>
+        <tr><td>Reliability</td><td>Consistent; ~1 h/week upkeep</td><td>Cut falls to 59% (roof-only) without water</td><td><span class="chip part">Partly</span></td></tr>
+        <tr><td>Ease of implementation</td><td>Practical to install</td><td>Needs structural check (≈156 kg/m² saturated)</td><td><span class="chip part">Partly</span></td></tr>
+        <tr><td>Stakeholder satisfaction</td><td>Meets resident &amp; City needs</td><td>Plausible; no survey yet</td><td><span class="chip no">Assumed</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small rv" style="margin-top:1rem">Compared with the literature: Chow et al. (2021) report ~2.3 mm/day sedum evapotranspiration vs our 2.5–3.3, and Qin et al. (2012) a 7.3&nbsp;°C cooler roof surface in Singapore vs our 3.6–4.8&nbsp;°C. Our larger cuts assume an uninsulated baseline, so we treat them as an upper-end estimate.</p>
+
+    <div class="sec-head rv" style="margin-top:3.5rem">
+      <h3>What could go wrong (and what we’d do)</h3>
+    </div>
+    <div class="grid rv" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="card"><span class="tag">Safety</span><p><b>Falling trees.</b> Scheduled pruning and inspection; species with resilient roots.</p></div>
+      <div class="card"><span class="tag">Technical</span><p><b>Roof load.</b> Structural calculations before any green roof; waterproofing and root barriers.</p></div>
+      <div class="card"><span class="tag">Project</span><p><b>Slow growth.</b> Plant semi-mature trees; secure several nurseries early.</p></div>
+      <div class="card"><span class="tag">Operational</span><p><b>Constant water.</b> Moisture-sensor irrigation and rainwater capture.</p></div>
+      <div class="card"><span class="tag">Market</span><p><b>Slow payback.</b> Show cost-benefit and prototype evidence to investors and residents.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MY ROLE ================= -->
+<section id="role">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">My contribution</p>
+      <h2>What I did, report by report</h2>
+      <p class="lede">A team of five built this. Here is my part, and I revised every report we submitted.</p>
+    </div>
+    <div class="roles rv">
+      <div class="role"><h4>Report 1 <span>Plan</span></h4><ul><li>Helped write the background</li><li>Helped write the team organization and work splitting, and planned the work to be done</li><li>Revising</li></ul></div>
+      <div class="role"><h4>Report 2 <span>Specify</span></h4><ul><li>Design specification and evaluation criteria</li><li>Gantt chart</li><li>Stakeholder analysis</li><li>Solution description</li><li>Revising</li></ul></div>
+      <div class="role"><h4>Report 3 <span>Choose</span></h4><ul><li>Ideation and solution descriptions</li><li>Refining the weighted decision matrix</li><li>Criteria-based ranking</li><li>Sensitivity analysis</li><li>Revising</li></ul></div>
+      <div class="role"><h4>Report 4 <span>Prototype</span></h4><ul><li><b>Prototype 1</b>, the spreadsheet calculation model</li><li>Part of the Blender prototype: the <b>green bus stop</b> and <b>green space</b></li><li>Revising</li></ul></div>
+      <div class="role" style="grid-column:1/-1"><h4>Design video <span>Communicate</span></h4><ul><li>Narration</li><li>All editing for Prototypes 1–3 and the conclusion, plus graphics creation</li><li>Rendered and recorded the Blender prototype footage</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section class="dark" style="border:0"><div class="cs-wrap"><div class="narrow rv" style="margin:0 0 3rem;padding-top:5rem"><p class="eyebrow">What I took from it</p><p class="big" style="font-family:'Instrument Serif',serif;font-size:clamp(1.7rem,3.2vw,3.2rem);line-height:1.12">A number is only as good as its assumption. Prototype&nbsp;3 undercut the 90% shade figure Prototype&nbsp;1 rested on, and reporting that clearly was more useful than defending it.</p></div>
+<a class="cs-next" href="reflection.html"><small>Next</small><strong>Reflection</strong><span>(Keep scrolling) →</span></a></div></section>
+
+</main>
+
+
+<script src="assets/js/world-project.js" defer></script>
+<script src="assets/js/world.js" defer></script>
+<script src="assets/js/nature.js" defer></script>
+<script src="assets/js/city.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/v2.js" defer></script>
+<script src="assets/js/lens.js" defer></script>
+<script src="assets/js/wall.js" defer></script>
+<script src="assets/js/about.js" defer></script>
+<script src="assets/js/fx3d.js" defer></script>
+<script src="assets/js/keynav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="theme-unseen paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4ecd8">
+<title>Reflection · Grant’s ePortfolio</title>
+<meta name="description" content="A personal reflection on the Cooling Darwin engineering design project: what I learned, why it matters, what I’ll do next, and the information gaps I had to close.">
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/unseen.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/nature.css">
+<link rel="stylesheet" href="assets/css/world.css">
+<link rel="stylesheet" href="assets/css/world-project.css">
+<link rel="stylesheet" href="assets/css/paper-green.css">
+<script>(function(){try{var h=document.documentElement;if(false&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){h.className+=' leaf-hold';setTimeout(function(){h.classList.remove('leaf-hold')},4000)}}catch(e){}})()</script>
+<script>(function(){try{var d=document.documentElement;if(innerWidth>=900&&innerHeight>=560&&!(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&window.CSS&&CSS.supports&&CSS.supports('perspective','1px')){d.className+=' w3d';setTimeout(function(){if(!d.classList.contains('w3d-ready'))d.classList.remove('w3d')},4000)}}catch(e){}})()</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="u-head"><a class="u-logo" href="index.html">Grant®</a>
+<nav class="u-nav" aria-label="Main"><a href="index.html">Index</a><a href="project.html">Project</a><a href="reflection.html" aria-current="page">Reflection</a></nav>
+<a href="mailto:grantyiu@proton.me" class="u-nav" style="display:inline">Contact</a><button class="u-burger" id="u-burger" type="button">Menu</button></header>
+<div class="u-menu" id="u-menu"><a class="big" href="index.html"><small>01</small>Index</a><a class="big" href="project.html"><small>02</small>Project</a><a class="big" href="reflection.html"><small>03</small>Reflection</a><p>⮡ grantyiu@proton.me</p></div>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Personal reflection</p>
+    <h1>What <em>Cooling Darwin</em> taught me</h1>
+    <p class="lede">Not whether our design was a success, but what I learned, why it matters to me, and what I’ll do with it. Watch the video, then read the written companion below.</p>
+    <p class="small" style="max-width:42rem;margin-top:1rem"><b>About this portfolio.</b> It has two jobs: to show finished work to employers and programs, and to record how I learned, including the wrong turns. So the project page keeps the dead ends (the 90% shade assumption, the roof that didn’t cool on its own) next to the results.</p>
+  </div>
+</section>
+
+<!-- ================= VIDEO ================= -->
+<section class="alt" id="video" style="padding-top:3rem;padding-bottom:3rem">
+  <div class="wrap">
+    <p class="eyebrow rv" style="margin-bottom:1.2rem">Video reflection</p>
+    <!--
+      TODO: EMBED YOUR REFLECTION VIDEO
+      1. Upload the video to YouTube (set to "Unlisted") or Vimeo.
+      2. Delete the whole video placeholder block below.
+      3. Paste this in its place (YouTube example, replace VIDEO_ID):
+
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                title="Grant’s reflection video" loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowfullscreen></iframe>
+      </div>
+
+      Vimeo example: src="https://player.vimeo.com/video/VIDEO_ID"
+    -->
+    <div class="video placeholder rv">
+      <div>
+        <p style="font-family:var(--sans);font-size:1.6rem;margin:0 0 .6rem;color:#fff">Reflection video goes here</p>
+        <p style="margin:0">Open <code>reflection.html</code> and follow the TODO comment above this block to embed it.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:.8rem"><b>Reflection video.</b> My spoken reflection, covering the four sections below: What? · So what? · Now what? · Information gaps.</p>
+  </div>
+</section>
+
+<!-- ================= WRITTEN COMPANION (scrolls sideways) ================= -->
+<section class="hs" id="written">
+  <div class="hs-pin">
+    <div class="hs-track">
+      <div class="hs-lead rv"><p class="eyebrow">Written companion</p><h2>The same four questions, in <em>short</em></h2><p class="lede">What? So what? Now what? And the gaps. Keep scrolling.</p></div>
+      <article class="hs-card wide rv"><span class="tag">What? · What I learned</span><h3>A result is only as strong as its riskiest assumption.</h3><ul>
+            <li><strong>What I didn’t know before:</strong> how much a model’s answer can hinge on one number. Prototype&nbsp;1 rested on “trees shade 90% of the path”. When Prototype&nbsp;3 measured about 20% from a render, the headline relief fell by roughly 78%.</li>
+            <li><strong>What challenged my expectations:</strong> I assumed the green roof would do most of the cooling. It didn’t. The roof alone cut heat entering the shelter by only 22–23%, while the façade took it to 82%. And without water, the roof was no cooler than a bare one.</li>
+            <li><strong>About me:</strong> I’m strongest at structuring a decision (matrices, sensitivity analysis) and at explaining it, in writing and in the video. I’m weakest at making sure a tool can actually run my design: the full tree layout was too heavy for our Blender scene.</li>
+          </ul></article>
+      <article class="hs-card wide rv"><span class="tag">So what? · Why it matters</span><h3>Engineers are trusted for their honesty about uncertainty.</h3><ul>
+            <li><strong>Why it matters to me:</strong> a design that sounds convincing but rests on an untested number can waste a city’s money or fail the people it was meant to protect. Saying “this is a lower bound” is part of the job.</li>
+            <li><strong>Connections:</strong> the heat-flow calculation (<span class="mono">q = ΔT / R<sub>total</sub></span>) and latent heat of evaporation tie straight back to physics, and the decision matrix and sensitivity analysis tie to design methods from this course.</li>
+            <li><strong>Skills I need to build:</strong> heat transfer and psychrometrics beyond a simplified model, hydrology and water balance, structural loads for green roofs, and real field measurement.</li>
+            <li><strong>Where I’d look:</strong> thermal-engineering and structures courses, published studies, local government and meteorology data, and practitioners such as landscape architects and structural engineers.</li>
+          </ul></article>
+      <article class="hs-card wide rv"><span class="tag">Now what? · What I’ll do next</span><h3>Test the scariest assumption first, and decide the pass mark in advance.</h3><ul>
+            <li><strong>Apply it:</strong> in future projects I’ll name the riskiest assumption on day one and design the first prototype around it. In Prototype&nbsp;2 we set pass criteria <em>before</em> testing, and that made the results far easier to trust.</li>
+            <li><strong>Do differently:</strong> check what the tools can handle early, for example using instanced or scattered trees in Blender instead of thousands of separate objects, so the model can represent the whole design.</li>
+            <li><strong>Specific steps:</strong> keep building measurement skills by logging real temperature and humidity data from a small sensor setup, and take on a project where I can check a model against a real measurement.</li>
+          </ul></article>
+      <article class="hs-card wide rv"><span class="tag">Connections · Across courses and experience</span><h3>The same habits showed up in every part of the project.</h3><ul>
+            <li><strong>Physics to design:</strong> heat flow and evaporation from physics became the Prototype&nbsp;2 calculations, and the weighted matrix and sensitivity analysis came from this course’s design methods.</li>
+            <li><strong>CAD to communication:</strong> modelling in Blender (my main technical strength in the team profile) let me build the bus stop and park, then turn the renders into the before/after scenes and the team video.</li>
+            <li><strong>Teamwork:</strong> I was External Communications Lead for Report&nbsp;1 and helped split the work, which taught me to match tasks to what each person is strongest at.</li>
+          </ul></article>
+      <article class="hs-card wide rv"><span class="tag">Gaps · Information gaps</span><h3>How much water do plants really need here, and how much cooling do people actually feel?</h3><ul>
+            <li><strong>Gap 1: water in a wet–dry tropical climate.</strong> I didn’t know how to estimate plant water use across Darwin’s seasons. About 94% of its 1,732&nbsp;mm of rain falls from November to April. My strategy: use Bureau of Meteorology climate data, find tropical evapotranspiration measurements (Chow et al., 2021) and build a season-by-season water balance. The result was 33–41&nbsp;L/day of dry-season irrigation for the roof.</li>
+            <li><strong>Non-technical sources:</strong> City of Darwin planting guides and tree lists (which showed butterfly pea is a local weed, so we rejected it) and the CSIRO Darwin urban-greening reports.</li>
+            <li><strong>Gap 2: turning shade into “heat relief” for people.</strong> I relied on an assumed WBGT reduction of 2.0&nbsp;K. To close it I’d read heat-stress standards (e.g. ISO&nbsp;7243), field studies of tree shade, and take my own measurements with a WBGT meter, data loggers and a pedestrian counter.</li>
+          </ul></article>
+
+    </div>
+    <div class="hs-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section><div class="wrap"><p class="eyebrow rv">Feedback</p><h2 class="rv">Tell me what’s <em>unclear</em></h2><p class="lede rv">This portfolio is for sharing, and reflection gets better when other people question it. If a section doesn’t make sense, or you’d have tested something differently, <a href="mailto:grantyiu@proton.me?subject=Portfolio%20feedback">send me a note</a>.</p></div></section>
+
+<section class="alt"><div class="wrap"><div class="btns rv">
+      <a class="btn" href="project.html">← Back to the project</a>
+      <a class="btn ghost" href="index.html">About me</a>
+    </div></div></section>
+
+</main>
+
+
+<script src="assets/js/world-reflection.js" defer></script>
+<script src="assets/js/world.js" defer></script>
+<script src="assets/js/nature.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/v2.js" defer></script>
+<script src="assets/js/fx3d.js" defer></script>
+<script src="assets/js/keynav.js" defer></script>
+</body>
+</html>

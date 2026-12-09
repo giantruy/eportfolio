@@ -1,0 +1,176 @@
+/* ===== nature.css: cream / leaf-green / wood layer (loads last) =====
+   Tokens, wood-grain texture, sideways-scroll sections, leaf page transition, perf tweaks. */
+
+:root{
+  --wood:#5b3f27;
+  --wood-2:#7a5636;
+  --wood-l:#b08a5a;
+  --moss:#3f6b3a;
+  --moss-d:#2f4f2b;
+  /* wood grain: one small SVG tile, rasterised once and reused (cheap) */
+  --grain-wood:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='240'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.006 0.11' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .13  0 0 0 0 .07  0 0 0 0 .03  1.5 0 0 0 -.52'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
+}
+
+/* ---------- wood surfaces ---------- */
+.u-foot,.u-menu,.u-load{
+  background-color:var(--wood);
+  background-image:var(--grain-wood);
+  background-size:480px 240px;
+  color:#f3ead2;
+}
+.u-foot h2,.u-foot h2 em{color:#f3ead2}
+.u-foot h2 em{color:#b9cf93}
+.u-foot h4,.u-foot .base{color:#cdb88f}
+.u-foot a{border-bottom-color:rgba(243,234,210,.45)}
+.u-foot a:hover{color:#b9cf93;border-color:#b9cf93}
+.u-foot .row{border-top-color:rgba(243,234,210,.28)}
+.u-menu a.big{color:#f3ead2;border-bottom-color:rgba(243,234,210,.25)}
+.u-menu a.big small,.u-menu p{color:#cdb88f}
+.u-menu a.big:hover{color:#b9cf93}
+.u-load small{color:#cdb88f}
+.u-load{color:#f3ead2}
+
+/* header: solid cream with a wooden rule (no backdrop blur: that was repainting every scroll frame) */
+.u-head{
+  background:var(--bg)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border-bottom:3px solid var(--wood);
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset;
+}
+.u-burger{background:var(--wood)!important}
+.u-burger::before{background:#f3ead2!important;box-shadow:10px 0 0 #f3ead2!important}
+.u-cur{background:var(--moss)}
+.u-cur.big{background:rgba(63,107,58,.35);box-shadow:0 0 0 12px rgba(63,107,58,.18),0 0 0 1.5px var(--wood)}
+
+/* section accents */
+html.theme-unseen section{border-top:1px solid var(--line)}
+html.theme-unseen section.dark{
+  background-color:var(--moss-d);background-image:none;color:#eee6cc;
+}
+section.dark h1,section.dark h2,section.dark h3,section.dark h4,
+html.theme-unseen section.dark h2{color:#f3ead2}
+section.dark .eyebrow,section.dark .small{color:#bfcf9f}
+section.dark .lede,section.dark p{color:#e6ddc0}
+section.dark a,html.theme-unseen section.dark a{color:#f3ead2;text-decoration-color:#b9cf93}
+section.dark a:hover{color:#b9cf93}
+section.dark em,html.theme-unseen h2 em{color:var(--moss)}
+section.dark em{color:#b9cf93}
+html.theme-unseen .cs-next{color:var(--ink)}
+.cs-next:hover strong{color:var(--moss)}
+.u-marq{background:var(--wood-l)!important;color:#2b1d10;border-color:var(--wood)!important}
+.btn,html.theme-unseen .btn{background:var(--wood)!important;color:#f3ead2!important}
+.btn:hover,html.theme-unseen .btn:hover{background:var(--moss)!important;color:#fbf6e8!important}
+.btn.ghost,html.theme-unseen .btn.ghost,.btn.glass,html.theme-unseen .btn.glass{
+  background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--wood);
+}
+.btn.ghost:hover,html.theme-unseen .btn.ghost:hover{background:var(--wood)!important;color:#f3ead2!important}
+.card{border-top:2px solid var(--wood-l)!important}
+.skills span{border-color:var(--wood-l)}
+::selection{background:var(--moss)!important;color:#fbf6e8!important}
+
+/* the model stage grain is now a plain translucent PNG: no blend mode, so no per-frame blending of a big canvas */
+.orbit-stage::after{mix-blend-mode:normal!important;opacity:.5!important}
+
+/* ---------- sideways (horizontal) scroll sections ---------- */
+.hs{padding:0;position:relative}
+.hs-pin{position:relative;padding:clamp(88px,11vh,120px) 0 clamp(28px,5vh,56px)}
+.hs-track{
+  display:flex;align-items:stretch;gap:clamp(18px,2.4vw,36px);
+  padding:0 clamp(20px,4vw,56px);
+  overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:var(--wood-l) transparent;
+  padding-bottom:1.2rem;
+}
+.hs-lead{flex:0 0 min(86vw,30rem);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+.hs-lead h2{max-width:11ch;margin-bottom:1rem}
+.hs-lead .lede{max-width:34ch}
+.hs-card{
+  flex:0 0 min(82vw,24rem);scroll-snap-align:start;position:relative;
+  background:var(--surface);padding:clamp(24px,2.4vw,34px);
+  border-top:3px solid var(--wood);border-radius:2px;
+  display:flex;flex-direction:column;
+  min-height:clamp(300px,50vh,460px);
+}
+.alt .hs-card{background:var(--bg)}
+.hs-card .dot{
+  display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;
+  background:var(--wood);color:#f3ead2;font:500 .85rem/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;margin-bottom:1.1rem;
+}
+.hs-card h3,.hs-card h4{margin:0 0 .6rem;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.16;letter-spacing:-.02em}
+.hs-card p{margin:0 0 .8rem;color:var(--muted);font-size:1rem;line-height:1.55}
+.hs-card .found{display:block;margin-top:auto;padding-top:.7rem;font-size:.95rem;color:var(--ink-2);border-top:1px dashed var(--line)}
+.hs-card .found::before{content:"→ ";color:var(--moss)}
+.hs-card .tag{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--moss);display:block;margin-bottom:.8rem}
+.hs-card.wide{flex-basis:min(88vw,36rem)}
+.hs-card.wide p{font-size:1.04rem}
+.hs-card ul{margin:0;padding-left:1.05rem;font-size:.93rem;line-height:1.5;color:var(--ink-2)}
+.hs-card li{margin-bottom:.5rem}
+.hs-bar{display:none;height:3px;margin:1.4rem clamp(20px,4vw,56px) 0;background:var(--line);border-radius:3px;overflow:hidden}
+.hs-bar i{display:block;height:100%;background:var(--moss);transform-origin:left;transform:scaleX(0)}
+
+/* pinned mode (only added by JS when it fits and motion is allowed) */
+.hs.hs-on .hs-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:clamp(84px,10vh,110px)}
+.hs.hs-on .hs-track{overflow:visible;scroll-snap-type:none;will-change:transform;padding-bottom:0}
+.hs.hs-on .hs-bar{display:block}
+.hs.hs-on .hs-card,.hs.hs-on .hs-lead{scroll-snap-align:none}
+
+/* sideways slide-ins to mix up the vertical reveal */
+.rv.from-l{transform:translateX(-48px)}
+.rv.from-r{transform:translateX(48px)}
+.rv.from-l.in,.rv.from-r.in{transform:none}
+
+/* ---------- leaf page transition ---------- */
+.leaf-wrap{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;visibility:hidden}
+.leaf-wrap.on{visibility:visible;pointer-events:auto}
+.leaf-p{position:absolute;display:block;will-change:transform;transform:rotate(-94deg);backface-visibility:hidden}
+.leaf-t{top:0;left:0;width:100%;height:76vh;z-index:1;transform-origin:0 0}
+.leaf-r{top:0;right:0;height:100%;width:76vw;z-index:2;transform-origin:100% 0}
+.leaf-b{bottom:0;left:0;width:100%;height:76vh;z-index:1;transform-origin:100% 100%}
+.leaf-l{top:0;left:0;height:100%;width:76vw;z-index:2;transform-origin:0 100%}
+.leaf-p canvas{display:block;width:100%;height:100%}
+/* each branch is hinged at a screen corner and swings in like a bough (rest: swung out of view) */
+.leaf-wrap.cover .leaf-p{transform:rotate(0deg)}
+.leaf-wrap.anim .leaf-p{transition:transform 1.05s cubic-bezier(.45,.05,.25,1)}
+.leaf-wrap.anim .leaf-r{transition-delay:.07s}
+.leaf-wrap.anim .leaf-b{transition-delay:.14s}
+.leaf-wrap.anim .leaf-l{transition-delay:.21s}
+.leaf-wrap.anim.out .leaf-l{transition-delay:0s}
+.leaf-wrap.anim.out .leaf-b{transition-delay:.07s}
+.leaf-wrap.anim.out .leaf-r{transition-delay:.14s}
+.leaf-wrap.anim.out .leaf-t{transition-delay:.21s}
+/* a green wash that fades in under the branches (they are sparse) so the page change is hidden */
+.leaf-fill{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#3b5f34,#2a4526);opacity:0;z-index:0;transition:opacity .45s ease}
+.leaf-wrap.cover .leaf-fill{opacity:1;transition-delay:.55s}
+.leaf-wrap.out .leaf-fill{transition-delay:0s}
+/* painted before JS runs on the page we arrive at, so there's no flash of the new page */
+html.leaf-hold::before{content:"";position:fixed;inset:0;z-index:10000;background:#34522e}
+html.leaf-hold body{overflow:hidden}
+
+@media (max-width:760px){
+  .leaf-t,.leaf-b{height:74vh}
+  .leaf-l,.leaf-r{width:80vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .leaf-wrap{display:none}
+  html.leaf-hold::before{display:none}
+  .rv.from-l,.rv.from-r{transform:none}
+}
+
+/* ---------- vine frames around pictures ----------
+   One 300x300 SVG (assets/img/vine-frame.svg) is cut into a 9-slice: corners keep their leaf
+   clusters, the edges repeat a seamless wavy vine. Pure CSS, no extra elements or JS. */
+figure>img,.cs-hero-img img,.ba{
+  --vf:clamp(22px,2.6vw,32px);
+  box-sizing:border-box;
+  border:var(--vf) solid transparent!important;
+  border-image:url(../img/vine-frame.svg) 90 / var(--vf) round!important;
+  border-image-outset:calc(var(--vf)*.3)!important;
+  border-radius:0!important;
+  background-clip:padding-box;
+  margin:calc(var(--vf)*.3);
+}
+figure>img,.cs-hero-img img{width:calc(100% - var(--vf)*.6)}
+.ba{background-clip:padding-box}
+@media (max-width:600px){figure>img,.cs-hero-img img,.ba{--vf:20px}}
+/* idea wall sketches: no vine frame */
+.iwall .iw-card>img{border:0!important;border-image:none!important;margin:0;width:100%;border-radius:0!important}
