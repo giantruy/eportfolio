@@ -84,3 +84,11 @@ html.w3d section.dark .cs-next small,html.w3d section.dark .cs-next span{font-si
 @media (max-width:900px){.proc{grid-template-columns:1fr}}
 
 html.w3d .w-nav button{white-space:nowrap}
+
+/* prototype 3: wider panel, smaller render comparison so everything fits one screen */
+html.w3d .pstn:has(.lens){width:min(1400px,94vw)}
+html.w3d .pstn:has(.lens) .sec-head{margin-bottom:.4rem}
+html.w3d .pstn:has(.lens) .sec-head h2{font-size:clamp(2rem,3.4vw,3rem)}
+html.w3d .pstn:has(.lens) .sec-head .lede{font-size:1.1rem;max-width:70ch;margin-top:.5rem}
+html.w3d .pstn .lens{margin-top:1rem}
+html.w3d .pstn .lens-grid{grid-template-columns:minmax(0,calc(44vh * 2.005)) minmax(240px,1fr)}
