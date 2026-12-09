@@ -91,7 +91,8 @@
     add(fit(station([jl, r1])), { id: 'journey', nav: 'Evolution' });
     add(fit(station([r2])), { id: 'journey2' });
     // 5. the long sections, packed
-    [['problem', 'Problem'], ['selection', 'Ideas'], ['p1', 'Proto 1'], ['p2', 'Proto 2'], ['p3', 'Proto 3'], ['results', 'Results'], ['role', 'My role']].forEach(function (pair) {
+    [['p3', 'Prototype'], ['role', 'My role']].forEach(function (pair) {
+      if (!sec[pair[0]]) return;
       pack(sec[pair[0]]).forEach(function (c, i) { add(c, { id: i ? pair[0] + '-' + (i + 1) : pair[0], nav: i ? null : pair[1] }); });
     });
     // 6. closing
