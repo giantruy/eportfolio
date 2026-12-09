@@ -42,7 +42,7 @@
     <div class="about-hero">
       <div class="about-copy">
         <h1>Hi, I’m Grant.<br>I build things that <em class="mark">work<svg class="sk-o" viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M14 40C6 16 55 5 92 7c42 2 68 14 60 32-8 20-52 28-92 24C26 59 4 50 10 32 14 20 40 12 60 10"/></svg></em>.</h1>
-        <p class="lede">I’m an engineering student at UBC Okanagan. I’m based between Hong Kong and Vancouver, and I’m happiest when I’m taking something apart, rebuilding it better, and learning why it behaves the way it does.</p>
+        <p class="lede">An engineering student at UBC Okanagan who likes taking things apart and rebuilding them better.</p>
       </div>
       <div class="portrait" aria-label="Portrait of Grant">
         <span class="mono-initial" aria-hidden="true">G</span>
@@ -52,10 +52,9 @@
     </div>
     <div class="about-details">
       <ul class="facts">
-        <li><b>Studying</b><span>Engineering, UBC Okanagan (started September 2026)</span></li>
-        <li><b>From</b><span>Hong Kong &amp; Vancouver · St. George’s School</span></li>
-        <li><b>Off-hours</b><span>Competitive rugby, alto saxophone, Raspberry Pi tinkering</span></li>
-        <li><b>Aiming at</b><span>Cybersecurity, AI systems and sustainable hardware design</span></li>
+        <li><b>Studying</b><span>Engineering, UBC Okanagan</span></li>
+        <li><b>From</b><span>Hong Kong &amp; Vancouver</span></li>
+        <li><b>Aiming at</b><span>Cybersecurity, AI and sustainable hardware</span></li>
       </ul>
       <div class="btns">
         <a class="btn" href="project.html">See my design project →</a>
@@ -65,58 +64,42 @@
   </div>
 </section>
 
-<!-- ================= JOURNEY: world map, scroll to travel ================= -->
-<section class="journey" id="journey" aria-label="My story, told as a trip between Hong Kong, Vancouver and Kelowna">
+<!-- ================= JOURNEY: world map, click a city ================= -->
+<section class="journey" id="journey" aria-label="My story, told through three cities: Hong Kong, Vancouver and Kelowna">
   <div class="j-sticky">
     <canvas id="jmap" aria-hidden="true"></canvas>
     <div class="j-vig" aria-hidden="true"></div>
-    <div class="j-hud" aria-hidden="true"><span class="j-coord">22.32°N 114.17°E</span><span class="j-place">The Pacific</span></div>
-    <div class="j-cap" aria-hidden="true"></div>
-    <ol class="j-rail" aria-label="Jump to a chapter">
+    <div class="j-hud" aria-hidden="true"><span class="j-coord">22.32°N 114.17°E</span><span class="j-place">Pick a city</span></div>
+    <button class="j-back" type="button">← All three</button>
+    <ol class="j-rail" aria-label="Choose a city">
       <li><button type="button"><span>Hong Kong</span><i></i></button></li>
       <li><button type="button"><span>Vancouver</span><i></i></button></li>
-      <li><button type="button"><span>Hong Kong ’26</span><i></i></button></li>
       <li><button type="button"><span>Kelowna</span><i></i></button></li>
     </ol>
 
     <div class="j-cards">
-      <article class="j-card j-open" data-a="-2" data-b="0.5" data-hold="no">
-        <span class="j-k">My story · three places</span>
-        <h3>Where I’ve built things, and <em class="mark">how it changed.<svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></em></h3>
-        <p>Hong Kong, Vancouver and Kelowna. Follow the plane.</p>
-        <span class="j-scroll">Scroll to travel</span>
+      <article class="j-card j-open" data-a="-2" data-city="world">
+        <span class="j-k">My story</span>
+        <h3>Three places, <em class="mark">one story.<svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></em></h3>
+        <span class="j-scroll">Click a city</span>
       </article>
 
-      <article class="j-card" data-a="1.3" data-b="2.7">
-        <span class="j-k">01 · Hong Kong · 2009 – 2024</span>
-        <h3>Where I started <em>building things.</em></h3>
-        <p>I spent the first fifteen years of my life in Hong Kong, and most of them with something in my hands. It started with <strong>LEGO Technic</strong>: gears, linkages and a little structure turning into something that actually moves.</p>
-        <p>Everything was physical. I built mechanisms, shot stop-motion films for my BrickFilmBoy channel, and treated every problem as something you could solve with a bit of engineering and the right bricks.</p>
-        <ul class="chips"><li>LEGO Technic</li><li>Physical solutions</li><li>BrickFilmBoy</li><li>Adventure Corps cadet</li></ul>
+      <article class="j-card" data-a="1.3" data-city="hk">
+        <span class="j-k">Hong Kong · 2009 – 2024</span>
+        <h3>Where I started <em>building.</em></h3>
+        <p>Fifteen years of LEGO Technic and stop-motion films. Back in summer 2026 as a software intern at LogFlows.</p>
       </article>
 
-      <article class="j-card" data-a="3.9" data-b="5.3">
-        <span class="j-k">02 · Vancouver · 2024 – 2026</span>
+      <article class="j-card" data-a="3.9" data-city="van">
+        <span class="j-k">Vancouver · 2024 – 2026</span>
         <h3>From bricks to <em>bytes.</em></h3>
-        <p>I moved to Vancouver for two years of high school at <strong>St. George’s School</strong>, and my building went from physical to digital. My capstone was sports analytics for the Saints Senior Rugby team: CoachLogic video plus performance data, to help the team see what it was really doing on the field.</p>
-        <p>Around it I ran a Raspberry Pi 5 home server and an Arch/EndeavourOS desktop, and wrote Python and JavaScript tools, Three.js games and a Spotify widget. I played 2nd XV rugby too (a substitute at the 2026 BC AAA Provincials) and stage-managed shows with the Saints Players.</p>
-        <ul class="chips"><li>Rugby capstone</li><li>Data analysis</li><li>Raspberry Pi 5</li><li>Python</li><li>JavaScript</li><li>Three.js</li><li>Linux</li><li>2nd XV</li></ul>
+        <p>Two years at St. George’s School: a rugby analytics capstone, a Raspberry Pi server and a lot of code.</p>
       </article>
 
-      <article class="j-card" data-a="6.5" data-b="7.7">
-        <span class="j-k">03 · Hong Kong again · Summer 2026</span>
-        <h3>One summer, <em>two new directions.</em></h3>
-        <p>The summer before university I flew back to Hong Kong as a <strong>software engineering intern at LogFlows</strong>. I built a WhatsApp customer service client on the WhatsApp Business Account API, with n8n handling the automation.</p>
-        <p>That same summer I got into <strong>hardware and security</strong>: a Raspberry Pi 5 home server, a portable Pi-based “cyberdeck”, a deliberately vulnerable Docker lab and a Python CTF trainer.</p>
-        <ul class="chips"><li>WhatsApp Business API</li><li>n8n</li><li>Cyberdeck</li><li>Docker lab</li><li>CTF</li></ul>
-      </article>
-
-      <article class="j-card" data-a="8.9" data-b="12">
-        <span class="j-k">04 · Kelowna · 2026 – now</span>
+      <article class="j-card" data-a="8.9" data-city="kel">
+        <span class="j-k">Kelowna · 2026 – now</span>
         <h3>First-year engineering, and <em>a Frankenstein.</em></h3>
-        <p>At <strong>UBC Okanagan</strong> I’m in first-year engineering, on the Marine Robotics (Cockpit) and UBCO Aerospace (Fixed Wing Mechanical) subteams. My first big build here was <a href="#projects">Frankenstein</a>, a local AI cluster made from retired laptops that won <strong>Best Beginner Hack</strong> at BC Hacks 2026.</p>
-        <p>I also finished a full engineering design cycle in APSC 169: <a href="project.html">Cooling Darwin</a>.</p>
-        <ul class="chips"><li>UBC Okanagan</li><li>Marine Robotics</li><li>Aerospace</li><li>BC Hacks 2026</li></ul>
+        <p>UBC Okanagan, on Marine Robotics and Aerospace. My first big build, <a href="#projects">Frankenstein</a>, won Best Beginner Hack at BC Hacks 2026.</p>
       </article>
     </div>
   </div>
@@ -179,14 +162,7 @@
     <div class="p-head w-card">
       <p class="eyebrow">Projects</p>
       <h2>Things I built <span class="uline"><em>because I wanted to</em><svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></span></h2>
-      <p class="p-sub pen">Seven builds, newest first. Scroll on.</p>
-      <div class="also">
-        <h4>Also</h4>
-        <ul>
-          <li><a href="project.html">Cooling Darwin</a> <span>· APSC 169 design project</span></li>
-          <li>Scrapyard typing trainer <span>· Python, Tkinter</span></li>
-        </ul>
-      </div>
+      <p class="p-sub pen">Seven builds. Scroll on.</p>
     </div>
 
     <div class="pgrid">
@@ -194,9 +170,7 @@
         <div class="pbody">
           <p class="pk"><b>Most recent</b> BC Hacks 2026 · Best Beginner Hack</p>
           <h3>Frankenstein: an AI built from <em>old machines</em></h3>
-          <p>A local AI cluster made from retired laptops. One small model (Gemma 4 E2B) plans and merges while six old laptops and PCs work in parallel on a local network. It shows which machine did what, supports web search and OCR, and runs through n8n routing.</p>
-          <p class="learn-h">What I learned</p>
-          <ul class="learn"><li>Network engineering</li><li>Local LLMs</li><li>Python</li><li>Linux</li><li>Raspberry Pi</li></ul>
+          <p>A local AI cluster made from retired laptops: one small model plans, and six old machines work in parallel on a local network.</p>
           <div class="plink"><a href="https://github.com/giantruy/frankenstein">View on GitHub ↗</a></div>
         </div>
         <figure class="art shot"><img src="assets/img/frankenstein.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Grant working on a laptop at BC Hacks at UBC Okanagan, with other laptops running beside him"><figcaption>Fig. 1 · Hacking at BC Hacks, UBC Okanagan</figcaption></figure>
@@ -206,8 +180,8 @@
         <div class="pbody">
           <p class="pk">2026 · Okanagan Engineering Competition · Winner</p>
           <h3>Winning the Okanagan <em>Engineering Competition</em></h3>
-          <p>The Okanagan Engineering Competition, run by the Okanagan Engineering Society, pits teams from different engineering disciplines against each other on presentations, prototype building and design challenges. The 2026 challenge was “Hollywood engineering”. Our team built a slingshot launcher for a glider, and we took first place.</p>
-          <ul class="chips"><li>Prototyping</li><li>Mechanical design</li><li>Presenting</li><li>Teamwork</li></ul>
+          <p>The 2026 challenge was “Hollywood engineering”. Our team built a slingshot launcher for a glider and took first place.</p>
+          <ul class="chips"><li>Prototyping</li><li>Teamwork</li></ul>
           <div class="plink"><a href="https://www.suo.ca/event/okanagan-engineering-competition-oec-engineering-consulting-competition/" rel="noopener">About the competition ↗</a></div>
         </div>
         <div class="art duo">
@@ -220,8 +194,8 @@
         <div class="pbody">
           <p class="pk">UBCO Marine Robotics · Cockpit subteam</p>
           <h3>An STM32 carrier board, <em>on paper</em></h3>
-          <p>A schematic from my Cockpit subteam work: an STM32 Nucleo-G474RE carrier with the IMU, ultrasonic and control I/O broken out, plus three CAN transceivers for the moteus motor controller, the VESC and the battery management system.</p>
-          <ul class="chips"><li>Altium Designer</li><li>STM32</li><li>CAN bus</li><li>Schematic capture</li></ul>
+          <p>A schematic from my Cockpit subteam work: an STM32 carrier board with three CAN transceivers for the motor controllers and battery system.</p>
+          <ul class="chips"><li>Altium Designer</li><li>STM32</li></ul>
         </div>
         <figure class="art shot"><img src="assets/img/schematic.webp" width="1100" height="730" loading="lazy" decoding="async" alt="Altium schematic of an STM32 Nucleo carrier with three CAN transceivers labelled moteus, VESC and BMS"><figcaption>Fig. 3 · STM32 carrier schematic</figcaption></figure>
       </article>
@@ -230,8 +204,8 @@
         <div class="pbody">
           <p class="pk">Summer project</p>
           <h3>A Raspberry Pi that is also a <em>CTF lab</em></h3>
-          <p>A Pi server that doubles as a capture-the-flag lab: deliberately vulnerable targets in Docker to attack, plus a Python CTF trainer to practise with. It’s my practice ground on the way to eJPT and OSCP.</p>
-          <ul class="chips"><li>Raspberry Pi</li><li>Docker</li><li>Linux</li><li>Security</li></ul>
+          <p>A Pi server that doubles as a capture-the-flag lab, with vulnerable Docker targets and a Python trainer.</p>
+          <ul class="chips"><li>Raspberry Pi</li><li>Docker</li></ul>
         </div>
         <figure class="art shot sketch"><svg viewBox="0 0 420 300" class="sk-draw pi" fill="none" stroke="#1f3a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sketch of a Raspberry Pi board with its ports labelled">
   <rect x="40" y="60" width="290" height="184" rx="12"/>
@@ -250,8 +224,8 @@
         <div class="pbody">
           <p class="pk">Game modding</p>
           <h3>Deliverance, a <em>Minecraft mod</em></h3>
-          <p>A Minecraft mod built on the Fabric toolchain. It keeps me practising Java, debugging, and updating a codebase version by version.</p>
-          <ul class="chips"><li>Java</li><li>Fabric</li><li>Minecraft</li></ul>
+          <p>A Minecraft mod built with Fabric, to keep practising Java.</p>
+          <ul class="chips"><li>Java</li><li>Fabric</li></ul>
           <div class="plink"><a href="https://github.com/giantruy/deliverance-26.2">View on GitHub ↗</a></div>
         </div>
         <figure class="art shot"><img src="assets/img/deliverance.webp" width="1000" height="549" loading="lazy" decoding="async" alt="Screenshot of a custom enchanted crafting block from the Deliverance mod in Minecraft"><figcaption>Fig. 5 · In-game, Deliverance</figcaption></figure>
@@ -261,8 +235,8 @@
         <div class="pbody">
           <p class="pk">Hardware</p>
           <h3>Macropad: from KiCad to <em>soldering</em></h3>
-          <p>A custom macro keyboard that I designed end to end: schematic and PCB in KiCad, a case to hold it, then soldered together by hand.</p>
-          <ul class="chips"><li>KiCad</li><li>PCB design</li><li>CAD</li><li>Soldering</li></ul>
+          <p>A custom macro keyboard, designed end to end: PCB in KiCad, a case, and hand soldering.</p>
+          <ul class="chips"><li>KiCad</li><li>PCB design</li></ul>
           <div class="plink"><a href="https://github.com/giantruy/hackpad">View on GitHub ↗</a></div>
         </div>
         <div class="art duo">
@@ -275,8 +249,8 @@
         <div class="pbody">
           <p class="pk">2021 · Inter-Secondary Schools Green Deck VR Competition · Champion</p>
           <h3>A VR public park for the <em>Green Deck</em></h3>
-          <p>A VR park for the Green Deck, a proposed public park over the Cross Harbour Tunnel toll plaza in Hung Hom, Hong Kong, built in Blender and SketchUp for PolyU’s secondary-school competition. A winding path links six zones: quiet pods, an amphitheatre and yoga deck, a gym zone, an observation deck, a glass dome and community farms.</p>
-          <ul class="chips"><li>Blender</li><li>SketchUp</li><li>VR</li><li>Landscape design</li></ul>
+          <p>A VR public park for a proposed Hong Kong site over the Cross Harbour Tunnel toll plaza, built in Blender and SketchUp for PolyU’s competition.</p>
+          <ul class="chips"><li>Blender</li><li>SketchUp</li></ul>
           <div class="plink"><a href="https://libguides.lb.polyu.edu.hk/i-Space/gdvrc" rel="noopener">About the competition ↗</a></div>
         </div>
         <figure class="art shot"><img src="assets/img/green-deck.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Top-down park layout with six labelled zones: quiet pods, amphitheatre and yoga deck, gym zone, observation deck, glass dome and community farms"><figcaption>Fig. 7 · Park layout, Green Deck VR competition</figcaption></figure>
@@ -293,40 +267,27 @@
         <p class="eyebrow">Experience</p>
         <h2>The <span class="uline"><em>short version</em><svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></span></h2>
         <ol class="xp-list">
-          <li><time>Aug 2026 – now<br>Kelowna</time><div><h4>English tutor</h4><p>Teaching English as a second language.</p></div></li>
-          <li><time>Jul – Aug 2026<br>Hong Kong</time><div><h4>Summer intern <span>LogFlows</span></h4><p>WhatsApp customer service client on the WhatsApp Business API and n8n.</p></div></li>
-          <li><time>Nov 2024 – Jun 2026<br>Vancouver</time><div><h4>Rugby player &amp; analytics assistant <span>St. George’s</span></h4><p>Sports analytics for coaches. 2nd XV, substitute at the 2026 BC AAA Provincials.</p></div></li>
-          <li><time>Sep 2024 – Dec 2025<br>Vancouver</time><div><h4>Stage manager &amp; crew <span>Saints Players</span></h4><p>Set designer and ASM, <em>Harry Potter and the Cursed Child</em>; stage manager, <em>The Jungle Book</em>. QLab and ETC EOS.</p></div></li>
-          <li><time>Aug 2023 – now<br>Hong Kong</time><div><h4>Cadet <span>Hong Kong Adventure Corps</span></h4><p>Leadership and team-building through outdoor training.</p></div></li>
-          <li><time>Jun – Oct 2021<br>Hong Kong</time><div><h4>Developer <span>CAIS</span></h4><p>Built a VR public park in Blender and SketchUp that won the Green Deck VR Competition.</p></div></li>
+          <li><time>Aug 2026 – now<br>Kelowna</time><div><h4>English tutor</h4><p>Teaching English.</p></div></li>
+          <li><time>Jul – Aug 2026<br>Hong Kong</time><div><h4>Summer intern <span>LogFlows</span></h4><p>A WhatsApp customer-service client.</p></div></li>
+          <li><time>Nov 2024 – Jun 2026<br>Vancouver</time><div><h4>Rugby player &amp; analytics assistant <span>St. George’s</span></h4><p>Sports analytics for coaches.</p></div></li>
+          <li><time>Sep 2024 – Dec 2025<br>Vancouver</time><div><h4>Stage manager &amp; crew <span>Saints Players</span></h4><p>Stage manager for school productions.</p></div></li>
         </ol>
       </div>
 
       <div class="x-panel w-card" data-x="b">
         <p class="eyebrow">Recognition &amp; education</p>
-        <div class="award"><i>🏆</i><div><b>Okanagan Engineering Competition, Winner</b><span>2026, “Hollywood engineering” challenge</span></div></div>
+        <div class="award"><i>🏆</i><div><b>Okanagan Engineering Competition, Winner</b><span>2026</span></div></div>
         <div class="award"><i>🏆</i><div><b>Best Beginner Hack</b><span>BC Hacks 2026, for Frankenstein</span></div></div>
-        <div class="award"><i>🎭</i><div><b>Honorary Rigg Scholarship</b><span>2026, Theatre Production. Also the 2025 Theatre Production 11 Book Award.</span></div></div>
-        <div class="award"><i>🥽</i><div><b>Green Deck VR Champion</b><span>2021 Inter-Secondary Schools VR Competition, landscape design</span></div></div>
-        <div class="award"><i>🎓</i><div><b>Honours with Distinction</b><span>94% average, 4.0 GPA, St. George’s School</span></div></div>
+        <div class="award"><i>🎭</i><div><b>Honorary Rigg Scholarship</b><span>2026, Theatre Production</span></div></div>
+        <div class="award"><i>🥽</i><div><b>Green Deck VR Champion</b><span>2021, VR Competition</span></div></div>
+        <div class="award"><i>🎓</i><div><b>Honours with Distinction</b><span>St. George’s School</span></div></div>
         <h4 style="margin-top:1.4rem">Education</h4>
         <ul class="mini">
           <li>BASc Engineering, UBC Okanagan <span>· 2026 – 2030</span></li>
           <li>St. George’s School, Vancouver <span>· 2024 – 2026</span></li>
-          <li>Christian Alliance International School, Hong Kong <span>· 2013 – 2024</span></li>
         </ul>
       </div>
 
-      <div class="x-panel w-card" data-x="c">
-        <p class="eyebrow">Teams, certificates &amp; languages</p>
-        <ul class="mini">
-          <li>UBCO Marine Robotics <span>· Cockpit subteam</span></li>
-          <li>UBCO Aerospace <span>· Fixed Wing Mechanical</span></li>
-          <li>Microsoft Azure AI Fundamentals <span>· 2024</span></li>
-          <li>Certified Yoga Instructor <span>· YogaRenew, 2026</span></li>
-          <li>English, Cantonese, Mandarin <span>· fluent</span></li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>
@@ -336,9 +297,7 @@
   <div class="narrow rv from-r">
     <p class="eyebrow">Ambitions</p>
     <h2>Where I’m <span class="uline"><em>headed</em><svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></span></h2>
-    <p>I’m drawn to the point where hardware, software and real-world constraints collide: secure systems, AI that runs on modest machines, and infrastructure that doesn’t cost the planet more than it saves.</p>
-    <p>Short term, I’m working toward the <strong>eJPT</strong> and <strong>OSCP</strong> certifications through a home attacker lab, and I’m looking for <strong>engineering and software internships and co-ops</strong>. Long term, I want to build systems people can trust, whether that’s a network, a model or a bus stop in a very hot city.</p>
-    <div class="skills hot" style="margin-top:1.4rem"><span>eJPT</span><span>OSCP</span><span>Red-team labs</span><span>Local LLM deployment</span></div>
+    <p>Secure systems, AI that runs on modest machines, and infrastructure that doesn’t cost the planet more than it saves. Next: the eJPT and OSCP certifications, and an engineering or software co-op.</p>
   </div>
 </section>
 
@@ -348,10 +307,10 @@
     <p class="eyebrow">Beyond engineering</p>
     <h2>What shapes how I work</h2>
     <div class="beyond">
-      <div><h4>Rugby</h4><p>Trust, communication and showing up when it’s hard are the same things that make a design team function.</p></div>
-      <div><h4>Stage management</h4><p>Calling a show is project management with a live deadline. Plan hard, then stay calm when it changes.</p></div>
-      <div><h4>Alto saxophone</h4><p>Practice is repetition with attention, and iteration with feedback sounds a lot like prototyping.</p></div>
-      <div><h4>LEGO, running &amp; yoga</h4><p>LEGO is still where I go to think with my hands. Cross country and a yoga instructor certificate keep the rest of me running.</p></div>
+      <div><h4>Rugby</h4><p>Trust and showing up when it’s hard.</p></div>
+      <div><h4>Stage management</h4><p>Project management with a live deadline.</p></div>
+      <div><h4>Alto saxophone</h4><p>Repetition with attention, like prototyping.</p></div>
+      <div><h4>LEGO, running &amp; yoga</h4><p>Still where I think with my hands, plus running and yoga.</p></div>
     </div>
   </div>
 </section>

@@ -6,7 +6,7 @@
   'use strict';
   var html = document.documentElement;
   if (!html.classList.contains('w3d')) return;
-  window.__bgModel = 'assets/model/city';
+  window.__noFx = true;   // the background is a still image, no animated backdrop
   window.__fxColors = { ink: 0x2b4a30, rust: 0xb4553a, fog: 0xf1e8cf };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -67,13 +67,11 @@
     }
 
     var sec = {};
-    ['orbit', 'hero-text', 'short', 'journey', 'problem', 'selection', 'p1', 'p2', 'p3', 'results', 'role'].forEach(function (id) { sec[id] = document.getElementById(id); });
+    ['hero-text', 'short', 'journey', 'problem', 'selection', 'p1', 'p2', 'p3', 'results', 'role'].forEach(function (id) { sec[id] = document.getElementById(id); });
     var splits = [].slice.call(document.querySelectorAll('main > section.cs-split'));
     var toc = $('nav.toc'), video = $('main > section.alt:not([id])'), dark = $('main > section.dark'), foot = $('.u-foot');
     var heroFig = $('figure.cs-hero-img', sec['hero-text']), heroWrap = $('.cs-wrap', sec['hero-text']);
 
-    // 1. the 3D city, turned by scrolling
-    var orbit = add(sec.orbit, { id: 'orbit', full: true, dolly: 0, hold: 3, nav: 'Model', keepFx: true, gap: 1500, drive: function (p) { window.__orbitP = p; } });
     // 2. overview, hero picture, objectives, results, contents, video
     var ov = fit(station([heroWrap])); add(ov, { id: 'overview', nav: 'Overview', hold: .9 });
     var fig = fit(station([heroFig])); add(fig, { id: 'overview-img' });

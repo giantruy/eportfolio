@@ -278,3 +278,6 @@ html.paper section.dark .eyebrow,html.paper section.dark em{color:#f0b89d}
 html.paper section.dark .cs-next{border-color:rgba(244,236,216,.35)}
 html.paper section.dark .cs-next strong{background:none;color:var(--paper)}
 html.paper section.dark .cs-next:hover strong{color:#f0b89d}
+
+html.paper .j-back{color:var(--ink);font-size:1.1rem;background:var(--paper-2)}
+html.paper .j-back:hover{background:var(--ink);color:var(--paper)}

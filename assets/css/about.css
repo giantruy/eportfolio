@@ -160,3 +160,14 @@ html.theme-unseen .skills3d .eyebrow{color:var(--j-moss)}
 .beyond p{font-size:.93rem;color:var(--muted);margin:0}
 
 @media (prefers-reduced-motion:reduce){.flow,.key-on,.j-scroll::after{animation:none}.pcard{transition:none;transform:none!important}}
+
+
+/* journey: a clickable map, no scroll-driven timeline */
+.journey.on{height:100svh}
+.journey.on .j-sticky{position:relative;top:auto;height:100svh;padding:0}
+.journey.on .j-card{transform:translateY(14px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
+.journey.on .j-card.show{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:.3s,.3s,0s}
+.j-back{display:none;position:absolute;z-index:3;right:clamp(1rem,4vw,4rem);top:clamp(4.6rem,9vh,6rem);align-items:center;background:none;border:1.5px solid currentColor;border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;color:var(--j-cream);font:500 .8rem/1 var(--mono);letter-spacing:.08em}
+.journey.at-city .j-back{display:inline-flex}
+.j-back:hover{background:var(--j-cream);color:var(--j-ocean)}
+.journey.on #jmap{cursor:default}

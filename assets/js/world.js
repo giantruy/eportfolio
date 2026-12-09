@@ -17,7 +17,7 @@
     // station plan: z = depth in the world, x = sideways offset, dolly/hold = scroll length in screens
     var PLAN = (window.__WORLD_PLAN && window.__WORLD_PLAN()) || [
       { id: 'hello',    el: '#hello',                z: 0,     x: 0,    dolly: 0,   hold: .7,  type: 'full', nav: 'Hello' },
-      { id: 'journey',  el: '#journey',              z: 2300,  x: 0,    dolly: 1.2, hold: 7.28, type: 'full', nav: 'Journey' },
+      { id: 'journey',  el: '#journey',              z: 2300,  x: 0,    dolly: 1.2, hold: 1.2, type: 'full', nav: 'Journey' },
       { id: 'skills',   el: '#skills',               z: 4600,  x: 0,    dolly: 1.2, hold: 1.5, type: 'full', nav: 'Skills' },
       { id: 'projects', el: '#projects .p-head',     z: 6800,  x: 0,    dolly: 1.2, hold: .8,  type: 'card', nav: 'Projects' },
       { id: 'p1',       el: '#projects .pcard:nth-of-type(1)', z: 8000,  x: -220, dolly: 1, hold: .75, type: 'card' },
@@ -29,7 +29,6 @@
       { id: 'p7',       el: '#projects .pcard:nth-of-type(7)', z: 15200, x: -220, dolly: 1, hold: .75, type: 'card' },
       { id: 'experience', el: '#experience [data-x=a]', z: 16800, x: -200, dolly: 1.2, hold: .9, type: 'card', nav: 'Experience' },
       { id: 'x2',       el: '#experience [data-x=b]', z: 18000, x: 200,  dolly: 1, hold: .8, type: 'card' },
-      { id: 'x3',       el: '#experience [data-x=c]', z: 19200, x: -120, dolly: 1, hold: .7, type: 'card' },
       { id: 'ambitions', el: '#ambitions',           z: 20600, x: 0,    dolly: 1.1, hold: .8, type: 'card', nav: 'Next' },
       { id: 'beyond',   el: '#beyond',               z: 22000, x: 0,    dolly: 1,   hold: .8, type: 'card' },
       { id: 'contact',  el: '.u-foot',               z: 23600, x: 0,    dolly: 1.1, hold: .8, type: 'full', nav: 'Contact' }
@@ -151,7 +150,7 @@
         if (p.id === 'journey' && window.__journey) window.__journey.drive(clamp((sCur - p.s1) / p.hold, 0, 1), al > .05 && rel < 2300);
         if (p.drive) p.drive(clamp((sCur - p.s1) / p.hold, 0, 1));
       }
-      if (!covered) { if (window.__fx3d) window.__fx3d.update(c.z, c.x); else { fxOff = false; drawFx(c.z, c.x, vel); } } else if (!fxOff && !window.__fx3d) { fxOff = true; ctx0.clearRect(0, 0, FW0, FH0); }
+      if (window.__noFx) { /* still background */ } else if (!covered) { if (window.__fx3d) window.__fx3d.update(c.z, c.x); else { fxOff = false; drawFx(c.z, c.x, vel); } } else if (!fxOff && !window.__fx3d) { fxOff = true; ctx0.clearRect(0, 0, FW0, FH0); }
 
       var idx = 0; navStops.forEach(function (p, k) { if (sCur >= p.s1 - .45) idx = k; });
       if (idx !== navIdx) { navIdx = idx; navStops.forEach(function (p, k) { p.btn.classList.toggle('act', k === idx); }); }
