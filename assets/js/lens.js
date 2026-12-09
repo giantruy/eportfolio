@@ -109,7 +109,7 @@
     size();place();pick(3);
   }
   // chapter rail + progress
-  var ch=[['journey','Evolution'],['p3','Prototype'],['role','My role']],
+  var ch=[['journey','Evolution'],['define','Problem'],['ideas','Ideas'],['finalists','Choice'],['proto1','Prototype 1'],['proto2','Prototype 2'],['p3','Prototype 3'],['role','My role']],
    rail=d.createElement('nav'),pg=d.createElement('div');rail.className='ch-rail';rail.setAttribute('aria-label','Chapters');pg.className='ch-prog';
   ch.forEach(function(c,i){var s=d.getElementById(c[0]);if(!s)return;s.setAttribute('data-num','1');var h=s.querySelector('.sec-head');if(h)h.setAttribute('data-n','0'+(i+1));
     var a=d.createElement('a');a.href='#'+c[0];a.innerHTML='<span>'+c[1]+'</span>';a.dataset.t=c[0];rail.appendChild(a)});

@@ -59,3 +59,28 @@ html.w3d section.dark .narrow .big{font-size:clamp(2rem,3.6vw,3.8rem)!important}
 html.w3d section.dark .cs-next{padding:1.6rem 0 .6rem}
 html.w3d section.dark .cs-next strong{font-size:clamp(4rem,9vw,9rem);margin:.5rem 0}
 html.w3d section.dark .cs-next small,html.w3d section.dark .cs-next span{font-size:1.2rem}
+
+/* process cards: text and a visual side by side */
+.proc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.2rem,2.4vw,2.2rem);align-items:center}
+.proc .plain,.proc .next{margin:0 0 .9rem;font-size:1.05rem;line-height:1.4}
+.proc .next{margin:.9rem 0 0;padding-left:.9rem;border-left:3px solid var(--rust)}
+.proc .chart.mini{padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line)}
+.proc .chart.mini h4{margin:0 0 .7rem;font-size:1.05rem}
+.proc .chart.mini h4 small{display:block;font:500 .78rem var(--sans,sans-serif);color:var(--muted);margin-top:.15rem}
+.proc .bars{gap:.55rem}
+.proc .bar{grid-template-columns:minmax(0,125px) 1fr minmax(70px,104px);gap:.7rem;font-size:.95rem}
+.proc .bar .fill{transition:none}
+.proc .eq{margin:.8rem 0 0;font-size:.88rem;color:var(--muted)}
+.reqs{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;font-size:1.02rem}
+.reqs li{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;padding:.4rem 0;border-bottom:1px solid var(--line)}
+.reqs b{color:var(--rust);font-weight:500}
+.proc figure{margin:0}.proc figure img{width:100%;height:auto;max-height:44vh;object-fit:contain;display:block}
+.proc figcaption{font-size:.88rem;line-height:1.35;margin-top:.5rem}
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.sk-grid.two{grid-template-columns:1fr}
+.sk-grid figure img{aspect-ratio:4/3;object-fit:cover}
+.sk-grid .cap-all{grid-column:1/-1;margin:0;font-size:.88rem;color:var(--muted)}
+.proc-line{margin:1.4rem 0 0;font-size:1.25rem}
+@media (max-width:900px){.proc{grid-template-columns:1fr}}
+
+html.w3d .w-nav button{white-space:nowrap}

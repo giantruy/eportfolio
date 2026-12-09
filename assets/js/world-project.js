@@ -67,7 +67,7 @@
     }
 
     var sec = {};
-    ['hero-text', 'short', 'journey', 'problem', 'selection', 'p1', 'p2', 'p3', 'results', 'role'].forEach(function (id) { sec[id] = document.getElementById(id); });
+    ['hero-text', 'short', 'journey', 'define', 'ideas', 'finalists', 'proto1', 'proto2', 'p3', 'role'].forEach(function (id) { sec[id] = document.getElementById(id); });
     var splits = [].slice.call(document.querySelectorAll('main > section.cs-split'));
     var toc = $('nav.toc'), video = $('main > section.alt:not([id])'), dark = $('main > section.dark'), foot = $('.u-foot');
     var heroFig = $('figure.cs-hero-img', sec['hero-text']), heroWrap = $('.cs-wrap', sec['hero-text']);
@@ -89,7 +89,7 @@
     add(fit(station([jl, r1])), { id: 'journey', nav: 'Evolution' });
     add(fit(station([r2])), { id: 'journey2' });
     // 5. the long sections, packed
-    [['p3', 'Prototype'], ['role', 'My role']].forEach(function (pair) {
+    [['define', 'Problem'], ['ideas', 'Ideas'], ['finalists', 'Choice'], ['proto1', 'Proto 1'], ['proto2', 'Proto 2'], ['p3', 'Proto 3'], ['role', 'My role']].forEach(function (pair) {
       if (!sec[pair[0]]) return;
       pack(sec[pair[0]]).forEach(function (c, i) { add(c, { id: i ? pair[0] + '-' + (i + 1) : pair[0], nav: i ? null : pair[1] }); });
     });
