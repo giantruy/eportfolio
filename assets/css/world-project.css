@@ -25,12 +25,10 @@ html.paper.w3d #world::before{display:none}
 html.paper.w3d #world{background:radial-gradient(40% 14% at 22% 22%,rgba(255,255,255,.75),transparent 70%),radial-gradient(34% 12% at 70% 36%,rgba(255,255,255,.7),transparent 70%),radial-gradient(30% 10% at 88% 14%,rgba(255,255,255,.6),transparent 70%),linear-gradient(#6f9ccc 0,#a9c9e2 38%,#d6e4dc 55%,#c8d8a0 100%)}
 html.w3d #fx{display:none}
 
-/* green vines: long ones grow up the screen edges behind the cards, short flowering ones hang from each card's top corners */
-html.w3d #stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(../img/vine-edge.svg) left top/auto 100% no-repeat,url(../img/vine-edge-r.svg) right top/auto 100% no-repeat;animation:vgrow 2.6s cubic-bezier(.3,.6,.3,1) both}
+/* wooden planks down both screen edges, behind the cards, tilted slightly */
+html.w3d #stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(../img/plank-edge.svg) left top/auto 100% no-repeat,url(../img/plank-edge-r.svg) right top/auto 100% no-repeat;filter:drop-shadow(0 0 10px rgba(40,28,14,.35));animation:pfade 1.2s ease both}
 html.w3d .pstn::before{display:none}
-html.w3d .pstn:not(.w-full):not(.u-foot)::after{content:"";position:absolute;left:0;right:0;top:0;height:min(72%,330px);background:url(../img/vine-hang.svg) left -16px top/auto 100% no-repeat,url(../img/vine-hang-r.svg) right -16px top/auto 100% no-repeat;pointer-events:none;z-index:2}
-html.w3d .pstn.on:not(.w-full):not(.u-foot)::after{animation:vgrow 1.4s cubic-bezier(.3,.6,.3,1) both}
-@keyframes vgrow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pfade{from{opacity:0}to{opacity:1}}
 
 html.paper.w3d #world::before{display:block;content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(100% 90% at 50% 45%,#f7f0de 0,#eadfc2 100%);background-image:radial-gradient(100% 90% at 50% 45%,#f7f0de 0,#eadfc2 100%)}
 
