@@ -1,13 +1,12 @@
 // Skills as a PCB schematic: one "chip" per skill group, each skill is a labelled pin, buses run to the
 // central GRANT chip. Reads the groups from the HTML (so it is still a plain list without JS).
-// The sheet is drawn once to a cached canvas; only highlights and the travelling signal dots are redrawn.
+// The sheet is drawn once to a cached canvas; highlights are redrawn only when the selection changes.
 (function () {
   'use strict';
   var wrap = document.getElementById('s3');
   if (!wrap) return;
   var canvas = wrap.querySelector('canvas'), ctx = canvas && canvas.getContext('2d');
   if (!ctx) return;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var infoEl = document.getElementById('s3-info');
 
   var FONT = '"Instrument Serif",Georgia,serif';
@@ -44,10 +43,10 @@
   wrap.classList.add('on');
 
   var W = 0, H = 0, dpr = 1, sc = 1, ox = 0, oy = 0, st = document.createElement('canvas'), sx = st.getContext('2d');
-  var hover = null, sel = null, focusHub = -1, visible = false, raf = 0, t0 = performance.now();
+  var hover = null, sel = null, focusHub = -1, raf = 0;
 
   function resize() {
-    var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h || (w === W && h === H)) return;
     W = w; H = h; dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     canvas.width = st.width = Math.round(W * dpr); canvas.height = st.height = Math.round(H * dpr);
     sc = Math.min(W / LW, H / LH); ox = (W - LW * sc) / 2; oy = (H - LH * sc) / 2;
@@ -136,10 +135,10 @@
     text(c, 'Sheet 1 of 1', 598, 501, 11, GRAPH, 'left'); text(c, 'Rev A · 2026', 738, 501, 11, GRAPH, 'left');
   }
 
-  function drawDyn(now) {
+  function drawDyn() {
     var c = ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, canvas.width, canvas.height); c.drawImage(st, 0, 0);
     c.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * ox, dpr * oy); c.lineJoin = 'round'; c.lineCap = 'round';
-    var t = (now - t0) / 1000, cur = sel || hover;
+    var cur = sel || hover;
     hubs.forEach(function (h) {
       var on = focusHub === h.gi || (cur && cur.gi === h.gi), bx = h.busX, y0 = h.rows[0].y, cx = h.c.side === 'L' ? CORE.x : CORE.x + CORE.w;
       if (on) { c.strokeStyle = h.color; c.lineWidth = 3; line(c, [[bx, y0], [bx, h.c.conn], [cx, h.c.conn]]); }
@@ -154,7 +153,7 @@
     }
   }
 
-  function start() { if (!raf && W) raf = requestAnimationFrame(function (n) { raf = 0; drawDyn(n); }); }
+  function start() { if (!raf && W) raf = requestAnimationFrame(function () { raf = 0; drawDyn(); }); }
 
   // ---- interaction ----------------------------------------------------------------------------
   function select(n) {
@@ -184,8 +183,6 @@
   });
 
   paintInfo();
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) start(); }, { rootMargin: '80px' }).observe(canvas); else visible = true;
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas); else addEventListener('resize', resize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (W) { seed = 7; drawStatic(); start(); } });
-  resize();
 })();

@@ -1,39 +1,32 @@
 <!doctype html>
-<html lang="en" class="theme-unseen paper">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4ecd8">
 <title>About Me · Grant — Engineering ePortfolio</title>
 <meta name="description" content="Grant Yiu is a first-year engineering student at UBC Okanagan who builds hardware, software and AI projects. Follow the map from Hong Kong to Vancouver to Kelowna.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/loader.css">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/unseen.css">
-<link rel="stylesheet" href="assets/css/v2.css">
-<link rel="stylesheet" href="assets/css/nature.css">
-<link rel="stylesheet" href="assets/css/about.css">
-<link rel="stylesheet" href="assets/css/world.css">
-<link rel="stylesheet" href="assets/css/paper.css">
-<script>(function(){try{var d=document.documentElement;if(innerWidth>=900&&innerHeight>=560&&!(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&window.CSS&&CSS.supports&&CSS.supports('perspective','1px')){d.className+=' w3d';setTimeout(function(){if(!d.classList.contains('w3d-ready'))d.classList.remove('w3d')},45000)}}catch(e){}})()</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/skills.js" defer></script>
+<script src="assets/js/journey.js" defer></script>
 </head>
 <body>
-<div id="ld" role="status" aria-live="polite"><div class="ld-name">Grant</div><div class="ld-bar"><b></b></div><small>Loading</small></div>
-<script src="assets/js/loader.js"></script>
-<noscript><style>#ld{display:none}html.ld-on,html.ld-on body{overflow:auto}</style></noscript>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></svg>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="u-head"><a class="u-logo" href="index.html">Grant</a>
-<nav class="u-nav" aria-label="Main"><a href="index.html" aria-current="page">Index</a><a href="project.html">Project</a><a href="reflection.html">Reflection</a></nav>
-<a href="mailto:grantyiu@proton.me" class="u-nav" style="display:inline">Contact</a><button class="u-burger" id="u-burger" type="button">Menu</button></header>
-<div class="u-menu" id="u-menu"><a class="big" href="index.html"><small>01</small>Index</a><a class="big" href="project.html"><small>02</small>Project</a><a class="big" href="reflection.html"><small>03</small>Reflection</a><p>⮡ grantyiu@proton.me</p></div>
+<header class="u-head"><a class="u-logo" href="#main">Grant</a>
+<nav class="u-nav" aria-label="Main"><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#ambitions">Next</a></nav>
+<a class="u-contact" href="#contact">Contact</a><button class="u-burger" id="u-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="u-menu">Menu</button></header>
+<div class="u-menu" id="u-menu"><a class="big" href="#journey"><small>01</small>Journey</a><a class="big" href="#skills"><small>02</small>Skills</a><a class="big" href="#projects"><small>03</small>Projects</a><a class="big" href="#experience"><small>04</small>Experience</a><a class="big" href="#ambitions"><small>05</small>Next</a><a class="big" href="#contact"><small>06</small>Contact</a><p>⮡ grantyiu@proton.me</p></div>
 
 <main id="main">
 
 <!-- ================= INTRO ================= -->
-<section class="hero" id="hello">
+<section class="hero sketched" id="hello">
   <div class="wrap">
     <div class="hero-meta">
       <p class="eyebrow">Engineering portfolio</p>
@@ -44,10 +37,8 @@
         <h1>Hi, I’m Grant.<br>I build things that <em class="mark">work<svg class="sk-o" viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M14 40C6 16 55 5 92 7c42 2 68 14 60 32-8 20-52 28-92 24C26 59 4 50 10 32 14 20 40 12 60 10"/></svg></em>.</h1>
         <p class="lede">An engineering student at UBC Okanagan who likes taking things apart and rebuilding them better.</p>
       </div>
-      <div class="portrait" aria-label="Portrait of Grant">
-        <span class="mono-initial" aria-hidden="true">G</span>
-        <!-- TODO: add your photo at assets/img/headshot.jpg (portrait, ~800×1000). The letter shows until the photo loads. -->
-        <img width="900" height="1186" decoding="async" src="assets/img/headshot.jpg" alt="Headshot of Grant" onerror="this.remove()">
+      <div class="portrait">
+        <img width="720" height="949" fetchpriority="high" src="assets/img/headshot.webp" alt="Headshot of Grant">
       </div>
     </div>
     <div class="about-details">
@@ -57,7 +48,7 @@
         <li><b>Aiming at</b><span>Cybersecurity, AI and sustainable hardware</span></li>
       </ul>
       <div class="btns">
-        <a class="btn" href="project.html">See my design project →</a>
+        <a class="btn" href="#projects">See my projects →</a>
         <a class="btn ghost" href="#contact">Get in touch</a>
       </div>
     </div>
@@ -78,25 +69,25 @@
     </ol>
 
     <div class="j-cards">
-      <article class="j-card j-open" data-a="-2" data-city="world">
+      <article class="j-card j-open" data-city="world">
         <span class="j-k">My story</span>
         <h3>Three places, <em class="mark">one story.<svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></em></h3>
         <span class="j-scroll">Click a city</span>
       </article>
 
-      <article class="j-card" data-a="1.3" data-city="hk">
+      <article class="j-card sketched" data-city="hk">
         <span class="j-k">Hong Kong · 2009 – 2024</span>
         <h3>Where I started <em>building.</em></h3>
         <p>Fifteen years of LEGO Technic and stop-motion films. Back in summer 2026 as a software intern at LogFlows.</p>
       </article>
 
-      <article class="j-card" data-a="3.9" data-city="van">
+      <article class="j-card sketched" data-city="van">
         <span class="j-k">Vancouver · 2024 – 2026</span>
         <h3>From bricks to <em>bytes.</em></h3>
         <p>Two years at St. George’s School: a rugby analytics capstone, a Raspberry Pi server and a lot of code.</p>
       </article>
 
-      <article class="j-card" data-a="8.9" data-city="kel">
+      <article class="j-card sketched" data-city="kel">
         <span class="j-k">Kelowna · 2026 – now</span>
         <h3>First-year engineering, and <em>a Frankenstein.</em></h3>
         <p>UBC Okanagan, on Marine Robotics and Aerospace. My first big build, <a href="#projects">Frankenstein</a>, won Best Beginner Hack at BC Hacks 2026.</p>
@@ -106,24 +97,23 @@
 </section>
 
 <!-- ================= SKILLS: schematic ================= -->
-<section class="skills3d" id="skills">
+<section id="skills">
   <div class="wrap">
     <p class="eyebrow">Skills</p>
     <h2>The toolbox, <span class="uline"><em>as a schematic</em><svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></span></h2>
     <div class="s3" id="s3">
       <div class="s3-stage">
         <canvas aria-hidden="true"></canvas>
-        <span class="s3-hint">Hover a pin to trace its net · click to pin it</span>
       </div>
       <div class="s3-side">
         <div class="s3-g" data-color="#27466e" data-label="Software">
           <h4>Software</h4>
           <ul>
             <li data-info="Automation workflows, Frankenstein and my Scrapyard typing trainer.">Python</li>
-            <li data-info="Deliverance (Fabric mod), Three.js browser games and web tools.">Java &amp; JavaScript</li>
+            <li data-info="Three.js browser games and web tools.">Java &amp; JavaScript</li>
             <li data-info="The front end of this site and my other web projects.">HTML &amp; CSS</li>
             <li data-info="Arch/EndeavourOS desktop, Raspberry Pi servers and the Frankenstein cluster.">Shell &amp; Linux</li>
-            <li data-info="IDE for my Java work, like the Deliverance mod.">IntelliJ IDEA</li>
+            <li data-info="IDE for my Java work.">IntelliJ IDEA</li>
           </ul>
         </div>
         <div class="s3-g" data-color="#b4553a" data-label="Electronics">
@@ -159,14 +149,14 @@
 <!-- ================= PROJECTS ================= -->
 <section class="alt" id="projects">
   <div class="wrap">
-    <div class="p-head w-card">
+    <div class="p-head sketched">
       <p class="eyebrow">Projects</p>
       <h2>Things I built <span class="uline"><em>because I wanted to</em><svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></span></h2>
-      <p class="p-sub pen">Seven builds. Scroll on.</p>
+      <p class="p-sub pen">Six builds. Scroll on.</p>
     </div>
 
     <div class="pgrid">
-      <article class="pcard hot w-card">
+      <article class="pcard sketched sk-network">
         <div class="pbody">
           <p class="pk"><b>Most recent</b> BC Hacks 2026 · Best Beginner Hack</p>
           <h3>Frankenstein: an AI built from <em>old machines</em></h3>
@@ -176,7 +166,7 @@
         <figure class="art shot"><img src="assets/img/frankenstein.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Grant working on a laptop at BC Hacks at UBC Okanagan, with other laptops running beside him"><figcaption>Fig. 1 · Hacking at BC Hacks, UBC Okanagan</figcaption></figure>
       </article>
 
-      <article class="pcard w-card">
+      <article class="pcard sketched sk-compass">
         <div class="pbody">
           <p class="pk">2026 · Okanagan Engineering Competition · Winner</p>
           <h3>Winning the Okanagan <em>Engineering Competition</em></h3>
@@ -190,7 +180,7 @@
         </div>
       </article>
 
-      <article class="pcard w-card">
+      <article class="pcard sketched sk-pcb">
         <div class="pbody">
           <p class="pk">UBCO Marine Robotics · Cockpit subteam</p>
           <h3>An STM32 carrier board, <em>on paper</em></h3>
@@ -200,14 +190,14 @@
         <figure class="art shot"><img src="assets/img/schematic.webp" width="1100" height="730" loading="lazy" decoding="async" alt="Altium schematic of an STM32 Nucleo carrier with three CAN transceivers labelled moteus, VESC and BMS"><figcaption>Fig. 3 · STM32 carrier schematic</figcaption></figure>
       </article>
 
-      <article class="pcard w-card">
+      <article class="pcard sketched sk-docker">
         <div class="pbody">
           <p class="pk">Summer project</p>
           <h3>A Raspberry Pi that is also a <em>CTF lab</em></h3>
           <p>A Pi server that doubles as a capture-the-flag lab, with vulnerable Docker targets and a Python trainer.</p>
           <ul class="chips"><li>Raspberry Pi</li><li>Docker</li></ul>
         </div>
-        <figure class="art shot sketch"><svg viewBox="0 0 420 300" class="sk-draw pi" fill="none" stroke="#1f3a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sketch of a Raspberry Pi board with its ports labelled">
+        <figure class="art shot sketch"><svg viewBox="0 0 420 300" filter="url(#rough)" fill="none" stroke="#1f3a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sketch of a Raspberry Pi board with its ports labelled">
   <rect x="40" y="60" width="290" height="184" rx="12"/>
   <circle cx="54" cy="74" r="5"/><circle cx="316" cy="74" r="5"/><circle cx="54" cy="230" r="5"/><circle cx="316" cy="230" r="5"/>
   <rect x="82" y="68" width="200" height="20" rx="3"/><path d="M88 74h188M88 82h188" stroke-width="4" stroke-dasharray="1 9"/>
@@ -220,18 +210,7 @@
 </svg><figcaption>Fig. 4 · The lab, sketched</figcaption></figure>
       </article>
 
-      <article class="pcard w-card">
-        <div class="pbody">
-          <p class="pk">Game modding</p>
-          <h3>Deliverance, a <em>Minecraft mod</em></h3>
-          <p>A Minecraft mod built with Fabric, to keep practising Java.</p>
-          <ul class="chips"><li>Java</li><li>Fabric</li></ul>
-          <div class="plink"><a href="https://github.com/giantruy/deliverance-26.2">View on GitHub ↗</a></div>
-        </div>
-        <figure class="art shot"><img src="assets/img/deliverance.webp" width="1000" height="549" loading="lazy" decoding="async" alt="Screenshot of a custom enchanted crafting block from the Deliverance mod in Minecraft"><figcaption>Fig. 5 · In-game, Deliverance</figcaption></figure>
-      </article>
-
-      <article class="pcard w-card">
+      <article class="pcard sketched sk-keys">
         <div class="pbody">
           <p class="pk">Hardware</p>
           <h3>Macropad: from KiCad to <em>soldering</em></h3>
@@ -240,12 +219,12 @@
           <div class="plink"><a href="https://github.com/giantruy/hackpad">View on GitHub ↗</a></div>
         </div>
         <div class="art duo">
-          <figure class="shot"><img src="assets/img/macropad-pcb.webp" width="598" height="643" loading="lazy" decoding="async" alt="KiCad 3D view of the macropad PCB with five switches and a Seeed XIAO"><figcaption>Fig. 6a · PCB, 3D view</figcaption></figure>
-          <figure class="shot"><img src="assets/img/macropad-case.webp" width="760" height="528" loading="lazy" decoding="async" alt="Render of the macropad case with its lid beside it"><figcaption>Fig. 6b · Case and lid</figcaption></figure>
+          <figure class="shot"><img src="assets/img/macropad-pcb.webp" width="598" height="643" loading="lazy" decoding="async" alt="KiCad 3D view of the macropad PCB with five switches and a Seeed XIAO"><figcaption>Fig. 5a · PCB, 3D view</figcaption></figure>
+          <figure class="shot"><img src="assets/img/macropad-case.webp" width="760" height="528" loading="lazy" decoding="async" alt="Render of the macropad case with its lid beside it"><figcaption>Fig. 5b · Case and lid</figcaption></figure>
         </div>
       </article>
 
-      <article class="pcard w-card">
+      <article class="pcard sketched sk-cube">
         <div class="pbody">
           <p class="pk">2021 · Inter-Secondary Schools Green Deck VR Competition · Champion</p>
           <h3>A VR public park for the <em>Green Deck</em></h3>
@@ -253,7 +232,7 @@
           <ul class="chips"><li>Blender</li><li>SketchUp</li></ul>
           <div class="plink"><a href="https://libguides.lb.polyu.edu.hk/i-Space/gdvrc" rel="noopener">About the competition ↗</a></div>
         </div>
-        <figure class="art shot"><img src="assets/img/green-deck.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Top-down park layout with six labelled zones: quiet pods, amphitheatre and yoga deck, gym zone, observation deck, glass dome and community farms"><figcaption>Fig. 7 · Park layout, Green Deck VR competition</figcaption></figure>
+        <figure class="art shot"><img src="assets/img/green-deck.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Top-down park layout with six labelled zones: quiet pods, amphitheatre and yoga deck, gym zone, observation deck, glass dome and community farms"><figcaption>Fig. 6 · Park layout, Green Deck VR competition</figcaption></figure>
       </article>
     </div>
   </div>
@@ -263,7 +242,7 @@
 <section id="experience">
   <div class="wrap">
     <div class="xp">
-      <div class="x-panel w-card" data-x="a">
+      <div class="x-panel" data-x="a">
         <p class="eyebrow">Experience</p>
         <h2>The <span class="uline"><em>short version</em><svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></span></h2>
         <ol class="xp-list">
@@ -274,14 +253,14 @@
         </ol>
       </div>
 
-      <div class="x-panel w-card" data-x="b">
+      <div class="x-panel sketched" data-x="b">
         <p class="eyebrow">Recognition &amp; education</p>
         <div class="award"><i>🏆</i><div><b>Okanagan Engineering Competition, Winner</b><span>2026</span></div></div>
         <div class="award"><i>🏆</i><div><b>Best Beginner Hack</b><span>BC Hacks 2026, for Frankenstein</span></div></div>
         <div class="award"><i>🎭</i><div><b>Honorary Rigg Scholarship</b><span>2026, Theatre Production</span></div></div>
         <div class="award"><i>🥽</i><div><b>Green Deck VR Champion</b><span>2021, VR Competition</span></div></div>
         <div class="award"><i>🎓</i><div><b>Honours with Distinction</b><span>St. George’s School</span></div></div>
-        <h4 style="margin-top:1.4rem">Education</h4>
+        <h4 class="edu">Education</h4>
         <ul class="mini">
           <li>BASc Engineering, UBC Okanagan <span>· 2026 – 2030</span></li>
           <li>St. George’s School, Vancouver <span>· 2024 – 2026</span></li>
@@ -293,8 +272,8 @@
 </section>
 
 <!-- ================= AMBITIONS ================= -->
-<section class="dark" id="ambitions">
-  <div class="narrow rv from-r">
+<section class="dark sketched" id="ambitions">
+  <div class="wrap">
     <p class="eyebrow">Ambitions</p>
     <h2>Where I’m <span class="uline"><em>headed</em><svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></span></h2>
     <p>Secure systems, AI that runs on modest machines, and infrastructure that doesn’t cost the planet more than it saves. Next: the eJPT and OSCP certifications, and an engineering or software co-op.</p>
@@ -303,7 +282,7 @@
 
 <!-- ================= BEYOND ================= -->
 <section class="alt" id="beyond">
-  <div class="wrap rv">
+  <div class="wrap">
     <p class="eyebrow">Beyond engineering</p>
     <h2>What shapes how I work</h2>
     <div class="beyond">
@@ -317,22 +296,12 @@
 
 </main>
 
-<footer class="u-foot" id="contact"><h2>Get in <span class="uline"><em>touch</em><svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></span></h2>
+<footer class="u-foot sketched" id="contact"><h2>Get in <span class="uline"><em>touch</em><svg class="sk-u" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="sk" pathLength="1" d="M3 8C45 3 80 11 125 6s85-4 120 1 40 2 52 0"/></svg></span></h2>
 <p class="foot-lede">I’m looking for engineering and software internships and co-ops. Based in Kelowna, BC.</p>
 <div class="row"><div><h4>Email</h4><a href="mailto:grantyiu@proton.me">grantyiu@proton.me</a></div>
 <div><h4>Elsewhere</h4><a href="https://github.com/giantruy">GitHub</a> · <a href="https://www.linkedin.com/in/grant-yiu">LinkedIn</a></div>
 <div><h4>Based in</h4>Kelowna · Vancouver · Hong Kong</div></div>
 <div class="base"><span>© 2026 Grant</span><a href="#main">Back to top ↑</a></div></footer>
 
-<script src="assets/js/world.js" defer></script>
-<script src="assets/js/nature.js" defer></script>
-<script src="assets/js/main.js" defer></script>
-<script src="assets/js/v2.js" defer></script>
-<script src="assets/js/land.js" defer></script>
-<script src="assets/js/journey.js" defer></script>
-<script src="assets/js/skills3d.js" defer></script>
-<script src="assets/js/about.js" defer></script>
-<script src="assets/js/fx3d.js" defer></script>
-<script src="assets/js/keynav.js" defer></script>
 </body>
 </html>

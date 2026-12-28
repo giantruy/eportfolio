@@ -96,9 +96,7 @@ b+=pl([(80,370),(520,370),(520,395),(80,395)],close=True,w=1.4)+''.join(line((80
 save('compass',b)
 print('ok')
 
-# green copies (sk-*-g.svg) for the project page's natural theme
-import glob
-for f in glob.glob(os.path.join(OUT,'sk-*.svg')):
-    if f.endswith('-g.svg'): continue
-    t=open(f,encoding='utf8').read().replace(INK,'#2b4a30')
-    open(f[:-4]+'-g.svg','w',encoding='utf8').write(t)
+# cream copies (sk-*-l.svg) for the dark blueprint sections
+for n in ('compass','plane'):
+    t=open(os.path.join(OUT,f'sk-{n}.svg'),encoding='utf8').read().replace(INK,'#f4ecd8')
+    open(os.path.join(OUT,f'sk-{n}-l.svg'),'w',encoding='utf8').write(t)
